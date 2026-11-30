@@ -1,6 +1,6 @@
 ---
 name: analyze-call-recording
-description: Analyze a recorded call in Attio. Finds the call recording, reads the full transcript, classifies the call (discovery, demo, evaluation check-in, negotiation or other) and writes an analysis suited to that type. Use whenever the user asks to analyze, review, debrief or summarize a call or meeting recording, or wants feedback on how a call went, even if they only name the meeting, the person or the company they spoke to.
+description: Analyze a recorded call in Attio. Finds the call recording, reads the full transcript, classifies the call (discovery, demo, evaluation check-in, negotiation or other) and writes an analysis suited to that type. Use whenever the user asks to analyze, review, debrief or summarize a call or meeting recording, or wants feedback on how a call went, even if they only name the meeting, the person or the company they spoke to. Not for objection handling across a deal.
 ---
 
 # Analyze call recording

@@ -1,6 +1,6 @@
 ---
 name: get-customer-feedback
-description: Gather customer feedback from Attio, either across every customer for one product feature or topic, or everything one customer has said. Searches call recordings, emails and notes, and reports who asked for what, in their own words, how strongly and how recently. Read-only. Use when the user asks how in demand a feature is, who has asked for it or whether it's worth building ("how many accounts want SSO?", "what are customers saying about reporting?"), or what feedback, feature requests or complaints one company or deal has given ("what has Acme asked us for?"). Not for analyzing a single call, catching up on where a deal stands, or logging new feedback.
+description: Gather customer feedback from Attio, either across every customer for one product feature or topic, or everything one customer has said. Searches call recordings, emails and notes, and reports who asked for what, in their own words, how strongly and how recently. Read-only. Use when the user asks how in demand a feature is, who has asked for it or whether it's worth building ("how many accounts want SSO?", "what are customers saying about reporting?"), or what feedback, feature requests or complaints one company or deal has given ("what has Acme asked us for?"). Not for analyzing a single call, catching up on where a deal stands, answering an objection or preparing for a deal's objections, or logging new feedback.
 ---
 
 # Get customer feedback
