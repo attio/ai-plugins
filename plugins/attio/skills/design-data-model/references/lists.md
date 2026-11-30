@@ -25,13 +25,11 @@ A Customer Success list for a team that already marks customers with a Relations
 | Create attribute ARR | Companies | Currency | USD |
 | Create attribute Health | Companies | Select | Healthy, Watch, Unhealthy. How likely the customer is to renew |
 | Create list Customer Success | Companies | List | Only you, Sam and Priya can see it |
+| Create attribute Stage | Customer Success | Status | Onboarding, Active, At risk, Churned |
 | Add 18 companies | Customer Success | List entries | Companies whose Relationship type is Customer |
-| Create view All accounts | Customer Success | Table | Every company in the list, with Primary CSM, ARR and Health |
-
-Please add this attribute to Customer Success in Attio:
-- Stage (status): Onboarding → Active → At risk → Churned
-
-Once you've added Stage, I can create the Accounts by stage and Onboarding views.
+| Create view All accounts | Customer Success | Table | Every company in the list, with Primary CSM, ARR, Health and Stage |
+| Create view Accounts by stage | Customer Success | Kanban | Grouped by Stage |
+| Create view Onboarding | Customer Success | Table | Stage is Onboarding |
 
 Make these changes?
 ```
