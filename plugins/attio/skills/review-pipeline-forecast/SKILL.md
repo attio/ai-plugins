@@ -68,7 +68,7 @@ Outside the period · overdue US$35,000 (6) · no close date US$18,000 (4)
 - **Globex** · US$12,000 · Commit · no next step recorded: field empty, no task, no meeting booked · last call 2 Nov
 - **Hooli** · US$8,000 · gone quiet: no interaction for 12 days (email, 13 Nov), nothing booked
 - **Acme** · US$30,000 · 46 days in Demo (median 14)
-- **Brightline** · US$9,000 · next step agreed on a call, not in Attio: partner proposal promised by you on 25 Nov, no task
+- **Basepoint** · US$9,000 · next step agreed on a call, not in Attio: security questionnaire promised by you on 18 Nov, no task
 - and [N] more: [N] no next step recorded · [N] gone quiet · [N] close date passed
 
 **Focus**
