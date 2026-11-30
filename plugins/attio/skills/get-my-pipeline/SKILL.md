@@ -1,6 +1,6 @@
 ---
 name: get-my-pipeline
-description: Show the user's open Attio deals, from whichever object or list holds their pipeline, grouped by stage, with totals, each deal's next task or meeting, and the deals that need attention. Read-only. Use when the user asks for their pipeline, open deals, what's in a stage, what's closing soon, how much is in play, or which deals are stuck or need attention, including for a teammate ("Sarah's pipeline"). Not for updating deals, processing calls, or activity reports such as call counts.
+description: Show the user's open Attio deals, from whichever object or list holds their pipeline, grouped by stage, with totals, each deal's next task or meeting, and the deals that need attention. Read-only. Use when the user asks for or to review their pipeline, open deals, what's in a stage, what's closing soon, how much is in play, or which deals are stuck or need attention, including for a teammate ("Sarah's pipeline"). Not for updating deals, processing calls, activity reports such as call counts, checking whether forecast deals will really close, preparing for a forecast or deal review, or past results.
 ---
 
 # Get my pipeline
