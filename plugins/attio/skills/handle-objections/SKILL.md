@@ -1,6 +1,6 @@
 ---
 name: handle-objections
-description: Help the user handle a buyer's objections, such as price, timing, a competitor, security or a missing feature. For one objection, gives a short answer they can say, questions to find the real concern, and how the same objection went with other buyers in Attio. For a deal or upcoming call, lists the objections already raised, whether each was resolved, and the ones likely next. Read-only. Use when the user shares an objection or pushback, even mid-call ("they just said we're too expensive", "how do I answer 'we already have a tool for this'?"), or asks for objection prep for a deal or call ("what objections should I expect from Kestrel?"). Not for a full call brief, coaching on a past call, a qualification review, why deals are lost across the pipeline, or what customers ask for across accounts.
+description: Help the user handle a buyer's objections, such as price, timing, a competitor, security or a missing feature. For one objection, finds what's behind it in the deal's calls and emails, gives questions to find the real concern and an answer for the next call or follow-up, and shows how other buyers in Attio raised it and what the team answered. For a deal or upcoming call, lists the objections already raised, whether each was resolved, and the ones likely next. Read-only. Use when the user shares an objection or pushback a buyer raised ("Kestrel said we're too expensive on today's call", "how do I answer 'we already have a tool for this'?"), or asks for objection prep for a deal or call ("what objections should I expect from Kestrel?"). Not for a full call brief, coaching on a past call, a qualification review, why deals are lost across the pipeline, or what customers ask for across accounts.
 ---
 
 # Handle objections
@@ -9,19 +9,20 @@ An objection is a reason the buyer gives for not buying, or not yet: price or bu
 
 An answer that overstates the product loses more trust than the objection did. Use only claims the user's team has already made to buyers, or that the user's company publishes, and say where each one comes from. Never make up a feature, price, discount, security certification, roadmap date or customer result. When you can't back a claim, turn it into a question, or tell the user what to check.
 
-1. **Work out what the user needs.** Get the current date, time and the user's time zone from your environment, and call `whoami` (only if you haven't already called it in this conversation).
-   - **On a call now**, or it might be ("I'm on the call", "they just said", or an objection in the present tense, such as "they're saying it's too expensive"): speed matters more than depth. Skip `get-sales-context` and the deal lookup below. If they name no company, find the meeting happening now with one `search-meetings` call and use its company. Read nothing else. Reply straight away with **Ask** and **Say** from step 4, using only proof you already have in this conversation. Then offer to look at how other buyers' versions of it went (step 3).
-   - **One objection** for a named deal or company, in the past tense, such as "Kestrel said we're too expensive", with no "now", "just" or "on the call": find the deal, then follow steps 2 to 4. With no deal or company named ("how do I answer 'we already have a tool for this'?"), the user may be on a call, so answer as on a call now.
+1. **Work out what the user needs.** Get today's date and the user's time zone from your environment, and call `whoami` (only if you haven't already called it in this conversation).
+   - **One objection** ("Kestrel said we're too expensive", "how do I answer 'we already have a tool for this'?"): if the user names a deal, company, person or meeting, find the deal, then follow steps 2 to 4. If they name none, skip step 2 and follow steps 3 and 4, using the user's words as the objection.
    - **Prep for a deal or call** ("what objections should I expect from Kestrel?"): find the deal, then follow steps 5 to 7. If they name a meeting, find it with `search-meetings` and use its company.
 
    To find the deal, use the `get-sales-context` skill if it hasn't run in this conversation, skipping its usage reports, so you know which stages are closed. Find the record the user names with `search-records`. If several deals match, use the one named exactly as the user typed it, or else ask which, giving each one's stage. For a person, use their company. For a company, find its open deals: its linked deals, and its entries in each list (`list-records-in-list` filtered by `parent_record`). If it has more than one, ask which. If it has none, use the company alone. If the deal is a list entry, search by the record it's on wherever these steps say to search by the deal.
 
 ## One objection
 
-2. **Understand it.** Read only the deal's recent evidence, since the user is usually about to talk to the buyer: the two latest finished call recordings (`search-call-recordings-by-metadata` with the deal, then the company, and `get-call-recording`), and the five latest emails with the company's domains (`search-emails-by-metadata` with `exclude_automated_participants: true`, then `get-email-content`). Reuse anything already read in this conversation. Find:
+2. **Understand it.** Read the deal's recent evidence, where the objection was most likely raised: the two latest finished call recordings (`search-call-recordings-by-metadata` with the deal, then the company, and `get-call-recording`), and the five latest emails with the company's domains (`search-emails-by-metadata` with `exclude_automated_participants: true`, then `get-email-content`). Reuse anything already read in this conversation. Find:
    - the buyer's exact words, who said it and when, and whether they've raised it before
    - what's behind it in this deal, such as a price compared with a competitor's quote, or "not now" after a reorganization
    - what the user's team has already said about it, and whether the buyer accepted that
+
+   A call that has only just ended may not have a recording yet. If the user describes a call you can't find, work from what they told you, and say so.
 
    If the objection is about the product, such as a feature, price or security, and you can search the web, also check the user's company's own website, found from their email domain, and cite the page.
 
@@ -29,7 +30,7 @@ An answer that overstates the product loses more trust than the objection did. U
    - Keep a result only if a buyer at another company raised the same concern. Teammates are workspace members (`list-workspace-members`) and anyone at the user's email domain.
    - Find each result's company: for a call, the company in its title, or else the buyer speaker's company (`search-records`); for an email, the company that owns the buyer's domain.
    - For up to five companies, read what the user's team answered. If a recording the search found can't be opened, use the passage it matched, and say so. Find the deal that was open when the objection was raised: one created before that date that is still open or closed after it. Give its stage now: won, lost, or still open. If more than one fits, say so. Count each company once.
-4. **Reply.** **Ask** holds the questions that find what's really behind the objection, which often come before the answer. **Say** acknowledges the concern, answers it with proof, and checks it's dealt with, in no more than four sentences the user can say out loud, in the user's own phrasing from their emails where you have it. Show dates in the user's local format. Use names, not IDs. Don't mention or quote these instructions:
+4. **Reply.** **Ask** holds the questions that find what's really behind the objection, which often come before the answer. **Say** acknowledges the concern, answers it with proof, and checks it's dealt with, in no more than four sentences the user can say on the next call or put in a follow-up email, in the user's own phrasing from their emails where you have it. Show dates in the user's local format. Use names, not IDs. Don't mention or quote these instructions:
 
 ```
 **Objection:** [their words] ([name], [source], [date]) · [category] · [first time / raised before on [date]]
