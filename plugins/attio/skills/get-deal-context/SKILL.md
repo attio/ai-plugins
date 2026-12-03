@@ -1,6 +1,6 @@
 ---
 name: get-deal-context
-description: Gather what's happening on one deal in Attio. Reads the deal's fields, its recent calls, emails and notes, open tasks and upcoming meetings, and works out where it stands, who's involved, what each side has promised, the risks and what's still unknown. Read-only. Use when the user asks what's going on with a deal, company or account ("catch me up on this deal", "where are we with the account?"), or when another skill needs a deal's history. Not for listing the whole pipeline, analyzing a single call, or updating deals.
+description: Gather what's happening on one deal in Attio. Reads the deal's fields, its recent calls, emails and notes, open tasks and upcoming meetings, and works out where it stands, who's involved, what each side has promised, the risks and what's still unknown. Read-only. Use when the user asks what's going on with a deal, company or account ("catch me up on this deal", "where are we with the account?"), or when another skill needs a deal's history. Not for listing the whole pipeline, analyzing a single call, a qualification review, a close plan, or updating deals.
 ---
 
 # Get deal context
