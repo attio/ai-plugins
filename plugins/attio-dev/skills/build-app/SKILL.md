@@ -1,13 +1,18 @@
 ---
 name: build-app
-description: Builds, changes and answers questions about Attio apps made with the App SDK (the `attio` npm package). Use first for any Attio app task or question, such as adding a record action, widget, dialog or server function (`*.server.ts`), env vars, a one-line fix, "is anything wrong with this?", scaffolding or shipping.
+description: Plans, builds, changes and answers questions about Attio apps made with the App SDK (the `attio` npm package). Use first for any Attio app task or question, from scoping an idea and checking what Attio can do to adding actions, widgets, dialogs or server functions, one-line fixes, scaffolding or shipping.
 ---
 
 # Build an Attio app
 
-Attio apps run in Attio's sandboxed runtimes, so code that type-checks can still fail inside Attio. Use this skill for every change and question, including one-line fixes.
+Attio apps run in Attio's sandboxed runtimes, so code that type-checks can still fail inside Attio. Use this skill for every Attio app task or question, from scoping a new idea to one-line fixes.
 
-## 1. Read the docs and the types
+## 1. Plan first (or answer a capability question)
+
+- **A capability question** ("Can apps add a button to the companies list?", "Can an app react when a deal changes stage?"): answer in two or three sentences from [references/capabilities.md](references/capabilities.md). Say yes or no, name the approach or workaround, and include the docs path. Don't interview or write code.
+- **A new app or feature:** start in planning mode before writing or scaffolding any code. Read [references/planning.md](references/planning.md) to interview the developer, research the vendor's API and agree on the plan first. If the user explicitly asks to skip planning, or it's a small fix where the surface and approach are already clear, skip straight to building below.
+
+## 2. Read the docs and the types
 
 The docs and the installed types (`node_modules/attio/dist/types/`) are the source of truth for signatures, props, file names and limits. Read both before you use an SDK surface the app doesn't already use, rather than relying on memory or these skills alone.
 
@@ -15,11 +20,10 @@ The docs and the installed types (`node_modules/attio/dist/types/`) are the sour
 - **If the docs, skills and installed types disagree, follow the installed types.**
 - **SDK version:** If the installed `attio` package is older than the `latest` dist-tag on npm, suggest the `upgrade-app-sdk-version` skill in your report, but don't upgrade unless asked.
 
-## 2. Load the skill for each part you touch
+## 3. Load the skill for each part you touch
 
 | The change touches                                                                        | Load                         |
 | ----------------------------------------------------------------------------------------- | ---------------------------- |
-| A new app or feature where the surface, connection or data flow isn't settled             | `plan-app`                   |
 | Actions, widgets, record tabs, app pages, dialogs, forms, toasts, settings pages, GraphQL | `design-app-ui`              |
 | Workflow trigger or step blocks (`src/app/blocks/`)                                       | `build-workflow-blocks`      |
 | `*.webhook.ts`, `*.event.ts`, the `kv` store                                              | `handle-webhooks-and-events` |
@@ -31,7 +35,7 @@ Load every skill that applies: a step block that calls a vendor API needs both `
 
 Read [references/workflow.md](references/workflow.md) to create an app, ship a version or work on an app that has `src/app.ts`. Read [references/testing.md](references/testing.md) before you add or fix tests.
 
-## 3. Rules that always apply
+## 4. Rules that always apply
 
 - **Client code renders only `attio/client` components.** Client code is `extension.tsx`, `page.tsx`, `configurator.tsx`, the settings page and everything they import. It has no HTML tags, CSS, DOM access or `fetch`. `process` is undefined in the client runtime even though TypeScript allows it, so reading `process.env` type-checks but throws a `ReferenceError` in Attio. Client code reaches the server only through the default export of a `*.server.ts` file, with JSON-serializable arguments and results.
 - **Server code runs in Attio's own runtime, not Node.js.** Server code is `*.server.ts`, `*.webhook.ts`, `*.event.ts`, block handlers and what they import. Each run stops after 30 seconds. A dependency works only if it doesn't use Node.js built-ins (`/sdk/server/available-globals`). `block.ts` and the settings `schema.ts` load on both sides, so they import neither `attio/client` nor `attio/server`.
@@ -47,7 +51,7 @@ Read [references/workflow.md](references/workflow.md) to create an app, ship a v
 - **Write plain-language error messages** that say what happened and what to do, without raw JSON, status codes, response bodies or stack traces (including in thrown messages). React components render a fallback instead of throwing. Read [references/error-messages.md](references/error-messages.md) before you write error text.
 - **Avoid any API marked `@deprecated` in the types.** Use an `experimental_` API only when it's clearly the best option, and tell the user first: it can change in any release, and App Store review rejects it (`/share/code-review`).
 
-## 4. Validate and report
+## 5. Validate and report
 
 Run the app's checks, fix what they report and rerun until they pass. The app template includes `build` (`attio build`: type-checks, verifies entry points and generates GraphQL types), `format:check` and `lint:fix` (which includes Attio's lint rules). Run any others the app has, such as `test`.
 
