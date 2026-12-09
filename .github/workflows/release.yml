@@ -1,7 +1,7 @@
 name: Release
 
 # Called by CI after a push to main passes its checks. When attio's `version` has no `v<version>` tag yet, publishes
-# a GitHub release with the OpenAI upload ZIP. attio is the only listed plugin, so it's the only one released.
+# a GitHub release with the OpenAI upload ZIP.
 on:
   workflow_call:
 
