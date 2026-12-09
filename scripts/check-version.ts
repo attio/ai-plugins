@@ -1,4 +1,4 @@
-// Fails when a pull request changes a plugin without raising that plugin's `version`, compared with a base branch.
+// Fails when a plugin changed since the base branch but its `version` didn't go up.
 // Usage: node scripts/check-version.ts [base], where base defaults to origin/main.
 import { execFileSync } from "node:child_process";
 import { compareVersions, loadConfig } from "./lib/config.ts";
@@ -11,7 +11,7 @@ const config = await loadConfig(ROOT);
 
 let failed = false;
 for (const plugin of config.plugins) {
-  // --no-renames so a file moved out of a plugin counts as a change to it.
+  // --no-renames, so moving a file out of a plugin also counts as changing it.
   if (git("diff", "--name-only", "--no-renames", `${base}...HEAD`, "--", `plugins/${plugin.name}`) === "") continue;
   const path = `plugins/${plugin.name}/.claude-plugin/plugin.json`;
   if (git("ls-tree", "--name-only", base, "--", path) === "") {
@@ -23,7 +23,7 @@ for (const plugin of config.plugins) {
     console.log(`${plugin.name} ${plugin.version} is ahead of ${base} (${previous}).`);
   } else {
     console.error(
-      `${plugin.name} changed, but its \`version\` is ${plugin.version} and ${base} has ${previous}. Raise it in plugin.config.ts and run \`pnpm generate\`.`,
+      `${plugin.name} changed, but ${plugin.version} isn't above ${previous}. Raise its version in plugin.config.ts and run \`pnpm generate\`.`,
     );
     failed = true;
   }

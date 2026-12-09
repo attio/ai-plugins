@@ -55,7 +55,7 @@ const openai = z.strictObject({
 
 const plugin = z.strictObject({
   name,
-  /** Raise it in every pull request that changes the plugin: Claude Code only updates installed plugins when it changes. */
+  /** Raise it whenever the plugin changes. Claude Code only updates installed plugins to a new version. */
   version: z.string().regex(SEMVER_PATTERN, "must be MAJOR.MINOR.PATCH"),
   displayName: z.string().min(1).max(30),
   description: z.string().min(1).max(1024),
