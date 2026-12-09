@@ -9,11 +9,12 @@ Attio decides where `attio/client` components go and drops the ones a surface do
 
 Each surface, hook and component has a docs page under `/sdk/`, such as `/sdk/extensions/record-widget` or `/sdk/components/card`. Read the reference for the part you're building:
 
-| Building                                                          | Read                                                                   |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| An action, bulk action, dialog, toast, `confirm`, `alert` or link | [references/actions-and-dialogs.md](references/actions-and-dialogs.md) |
-| Workspace settings, or code that reads them                       | [references/settings.md](references/settings.md)                       |
-| A chart                                                           | [references/charts.md](references/charts.md)                           |
+| Building                                                              | Read                                                                   |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| An action, bulk action, dialog, toast, `confirm`, `alert` or link     | [references/actions-and-dialogs.md](references/actions-and-dialogs.md) |
+| Workspace settings, or code that reads them                           | [references/settings.md](references/settings.md)                       |
+| A chart                                                               | [references/charts.md](references/charts.md)                           |
+| Any UI: picking a component, or checking whether a surface renders it | [references/components.md](references/components.md)                   |
 
 ## 1. What each surface shows
 
