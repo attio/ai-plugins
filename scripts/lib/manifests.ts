@@ -73,7 +73,7 @@ function openaiManifest(config: Config, plugin: PluginConfig) {
   return {
     $schema: AGENT_PLUGIN_SCHEMA,
     name: plugin.name,
-    version: config.version,
+    version: plugin.version,
     description: plugin.description,
     author: config.author,
     homepage: config.links.website,
@@ -94,7 +94,7 @@ function claudeManifest(config: Config, plugin: PluginConfig) {
   return {
     name: plugin.name,
     displayName: plugin.displayName,
-    version: config.version,
+    version: plugin.version,
     description: plugin.description,
     author: config.author,
     homepage: config.links.website,

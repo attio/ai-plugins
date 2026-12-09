@@ -7,7 +7,6 @@ import { parseConfig, type Config } from "./config.ts";
 /** A config with one MCP plugin and one plain plugin, for tests. */
 export function testConfig(): Config {
   return parseConfig({
-    version: "1.2.3",
     repository: "example/plugins",
     author: { name: "Example", url: "https://example.com" },
     links: { website: "https://example.com" },
@@ -15,6 +14,7 @@ export function testConfig(): Config {
     plugins: [
       {
         name: "crm",
+        version: "1.2.3",
         displayName: "CRM",
         description: "Work with the CRM.",
         category: "Business & Operations",
@@ -29,6 +29,7 @@ export function testConfig(): Config {
       },
       {
         name: "crm-dev",
+        version: "0.4.0",
         displayName: "CRM for developers",
         description: "Build CRM apps.",
         category: "Developer Tools",

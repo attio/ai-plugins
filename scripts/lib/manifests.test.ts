@@ -60,10 +60,28 @@ describe("buildOutputs", () => {
     assert.equal(manifest["extensions"]["com.openai"].onboardingSkill, "./skills/setup/SKILL.md");
   });
 
+  it("gives each plugin its own version, and leaves versions out of the marketplaces", () => {
+    for (const [plugin, version] of [
+      ["crm", "1.2.3"],
+      ["crm-dev", "0.4.0"],
+    ]) {
+      assert.equal(read(`plugins/${plugin}/plugin.json`)["version"], version);
+      assert.equal(read(`plugins/${plugin}/.claude-plugin/plugin.json`)["version"], version);
+    }
+    // In Claude Code, plugin.json overrides an entry's version, and `claude plugin validate` warns when both set one.
+    for (const path of [".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"]) {
+      const marketplace = read(path);
+      assert.equal("version" in marketplace, false);
+      assert.equal(
+        marketplace["plugins"].some((entry: object) => "version" in entry),
+        false,
+      );
+    }
+  });
+
   it("keeps OpenAI fields out of the Claude manifest", () => {
     const manifest = read("plugins/crm/.claude-plugin/plugin.json");
     assert.equal("extensions" in manifest, false);
-    assert.equal(manifest["version"], "1.2.3");
     assert.equal(
       read("plugins/crm-dev/.claude-plugin/plugin.json")["termsOfServiceUrl"],
       "https://example.com/developer-terms",

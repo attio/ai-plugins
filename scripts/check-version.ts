@@ -1,39 +1,24 @@
-// Fails when a pull request changes a plugin without raising `version`, compared with a base branch.
+// Fails when a pull request changes a plugin without raising that plugin's `version`, compared with a base branch.
+// Plugins that didn't change need no new version.
 // Usage: node scripts/check-version.ts [base], where base defaults to origin/main.
-import { execFileSync } from "node:child_process";
-import { compareVersions, loadConfig } from "./lib/config.ts";
-import { ROOT } from "./lib/report.ts";
+import { loadConfig } from "./lib/config.ts";
+import { error, report, ROOT } from "./lib/report.ts";
+import { checkVersions } from "./lib/versions.ts";
 
 const base = process.argv[2] ?? "origin/main";
-const git = (...args: string[]) =>
-  execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const config = await loadConfig(ROOT);
+const checks = checkVersions(ROOT, base, config.plugins);
 
-if (git("diff", "--name-only", `${base}...HEAD`, "--", "plugins") === "") {
+if (checks.length === 0) {
   console.log(`No plugin changes since ${base}.`);
   process.exit(0);
 }
-
-/** Whether `path` exists on the base branch. */
-function existsOnBase(path: string): boolean {
-  return git("ls-tree", "--name-only", base, "--", path) !== "";
-}
-
-/** The version on the base branch, or undefined before the first release. */
-function baseVersion(): string | undefined {
-  for (const plugin of config.plugins) {
-    const path = `plugins/${plugin.name}/.claude-plugin/plugin.json`;
-    if (!existsOnBase(path)) continue;
-    return (JSON.parse(git("show", `${base}:${path}`)) as { version?: string }).version;
-  }
-  return undefined;
-}
-
-const previous = baseVersion();
-if (previous !== undefined && compareVersions(config.version, previous) <= 0) {
-  console.error(
-    `Plugins changed, but \`version\` is ${config.version} and ${base} has ${previous}. Raise \`version\` in plugin.config.ts and run \`pnpm generate\`.`,
+for (const check of checks.filter((c) => c.problem === undefined)) {
+  console.log(
+    check.previous === undefined
+      ? `${check.plugin} ${check.version}: hasn't shipped on ${base}, so it needs no higher version.`
+      : `${check.plugin} ${check.version}: ahead of ${check.previous} on ${base}.`,
   );
-  process.exit(1);
 }
-console.log(`Version ${config.version} is ahead of ${base} (${previous ?? "no release yet"}).`);
+const diagnostics = checks.flatMap((c) => (c.problem === undefined ? [] : [error("plugin.config.ts", c.problem)]));
+process.exit(report(diagnostics, "Every changed plugin has a new version."));

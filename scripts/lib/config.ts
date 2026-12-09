@@ -55,6 +55,12 @@ const openai = z.strictObject({
 
 const plugin = z.strictObject({
   name,
+  /**
+   * This plugin's version. Raise it in every pull request that changes `plugins/<name>/`: Claude Code and Codex
+   * only update an installed plugin when its version changes, and merging to main releases it as
+   * `<name>-v<version>`. Leave the other plugins' versions alone, so their users don't get empty updates.
+   */
+  version: z.string().regex(SEMVER_PATTERN, "must be MAJOR.MINOR.PATCH"),
   displayName: z.string().min(1).max(30),
   description: z.string().min(1).max(1024),
   keywords: z.array(z.string().min(1)).default([]),
@@ -87,11 +93,6 @@ const plugin = z.strictObject({
 
 const configSchema = z
   .strictObject({
-    /**
-     * The version of every plugin. Raise it in every pull request that changes a plugin: Claude Code only
-     * updates installed plugins when it changes, and merging to main releases it.
-     */
-    version: z.string().regex(SEMVER_PATTERN, "must be MAJOR.MINOR.PATCH"),
     /** GitHub repository that hosts the marketplace, as `owner/name`. */
     repository: z.string().regex(/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/),
     author: z.strictObject({ name: z.string().min(1), url: httpsUrl }),
