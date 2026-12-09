@@ -75,7 +75,3 @@ To get the latest version of a plugin:
 - **Claude Code:** run `claude plugin update <plugin>@attio` in a terminal, or turn on auto-update for the
   `attio` marketplace in `/plugin` under Marketplaces. Run `/reload-plugins` to load the new version.
 - **Codex:** checks for updates when it starts. Run `codex plugin marketplace upgrade attio` to check now.
-
-Each plugin has its own version, so an update to one plugin doesn't change the others.
-[Releases](https://github.com/attio/ai-plugins/releases) hold the OpenAI upload ZIPs and are tagged `<plugin>-v<version>`, such as `attio-v1.0.28`.
-Releases tagged `v1.0.x` came before that and covered every plugin.

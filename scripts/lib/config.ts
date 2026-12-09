@@ -55,11 +55,7 @@ const openai = z.strictObject({
 
 const plugin = z.strictObject({
   name,
-  /**
-   * This plugin's version. Raise it in every pull request that changes `plugins/<name>/`: Claude Code and Codex
-   * only update an installed plugin when its version changes, and merging to main releases it as
-   * `<name>-v<version>`. Leave the other plugins' versions alone, so their users don't get empty updates.
-   */
+  /** Raise it in every pull request that changes the plugin: Claude Code only updates installed plugins when it changes. */
   version: z.string().regex(SEMVER_PATTERN, "must be MAJOR.MINOR.PATCH"),
   displayName: z.string().min(1).max(30),
   description: z.string().min(1).max(1024),

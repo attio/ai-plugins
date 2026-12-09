@@ -29,7 +29,7 @@ export function testConfig(): Config {
       },
       {
         name: "crm-dev",
-        version: "0.4.0",
+        version: "1.2.3",
         displayName: "CRM for developers",
         description: "Build CRM apps.",
         category: "Developer Tools",
