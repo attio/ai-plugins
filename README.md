@@ -42,6 +42,7 @@ workspace access, the [Attio MCP server](https://docs.attio.com/mcp/overview).
 | `attio-dev` | [`add-app-logging`](plugins/attio-dev/skills/add-app-logging/SKILL.md)                       | Writes and tidies log lines in Attio apps built with the App SDK, with fixed messages, run ids and no personal data or tokens.                                                                                |
 | `attio-dev` | [`build-app`](plugins/attio-dev/skills/build-app/SKILL.md)                                   | Plans, builds, changes and answers questions about Attio apps made with the App SDK (the `attio` npm package).                                                                                                |
 | `attio-dev` | [`design-app-ui`](plugins/attio-dev/skills/design-app-ui/SKILL.md)                           | Builds Attio app UI with `attio/client`, including record, bulk and object actions, widgets, record tabs, pages, dialogs, forms, toasts, settings pages, GraphQL queries and charts.                          |
+| `attio-dev` | [`write-api-client`](plugins/attio-dev/skills/write-api-client/SKILL.md)                     | Writes the server code in an Attio app that calls a third-party service's API.                                                                                                                                |
 
 <!-- END GENERATED: skills -->
 
