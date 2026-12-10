@@ -78,4 +78,4 @@ Then, as needed:
 
 For a clean diff, say "No notable issues", what you checked, and the verdict.
 
-Post comments on a pull request only when asked. To fix a finding, load the owning skill. For the App Store listing, use the `review-app-listing` skill.
+Post comments on a pull request only when asked. To fix a finding, load the owning skill.

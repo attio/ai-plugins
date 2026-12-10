@@ -37,7 +37,3 @@ These are the code review's MUST rules. Check each across every file:
 
 - If a version is already published, compare ids with it (git tags, the release commit, or ask). A renamed or removed id is `published-id-renamed`.
 - If the installed `attio` package is older than the `latest` dist-tag on npm, report `sdk-outdated` and suggest the `upgrade-app-sdk-version` skill. If you can't reach npm, say you couldn't check.
-
-## The listing
-
-This review covers the code. For the listing, suggest the `review-app-listing` skill, or `write-app-listing` if there's none yet.
