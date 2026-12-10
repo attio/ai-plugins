@@ -39,7 +39,7 @@
     {
       "name": "attio-dev",
       "displayName": "Attio for developers",
-      "description": "Build and review Attio apps with the App SDK, REST API and MCP.",
+      "description": "Plan, build and review Attio apps with the App SDK.",
       "author": {
         "name": "Attio",
         "url": "https://attio.com"
@@ -61,7 +61,6 @@
         "customer-success",
         "app-sdk",
         "rest-api",
-        "mcp",
         "developer-tools"
       ],
       "source": {

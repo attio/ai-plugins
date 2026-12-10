@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "attio-dev",
-  "version": "1.0.27",
-  "description": "Build and review Attio apps with the App SDK, REST API and MCP.",
+  "version": "1.0.28",
+  "description": "Plan, build and review Attio apps with the App SDK.",
   "author": {
     "name": "Attio",
     "url": "https://attio.com"
@@ -23,7 +23,6 @@
     "customer-success",
     "app-sdk",
     "rest-api",
-    "mcp",
     "developer-tools"
   ],
   "extensions": {
@@ -31,7 +30,7 @@
       "interface": {
         "displayName": "Attio for developers",
         "shortDescription": "Build Attio apps",
-        "longDescription": "Build, debug and review Attio apps and integrations with the App SDK, REST API and MCP.",
+        "longDescription": "Plan, build and review Attio apps built with the App SDK.",
         "developerName": "Attio",
         "category": "Developer Tools",
         "capabilities": [],
