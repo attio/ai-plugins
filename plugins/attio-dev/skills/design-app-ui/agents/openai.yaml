@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design App UI"
+  short_description: "Build Attio app UI: actions, widgets, pages, forms"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#1D1E20"

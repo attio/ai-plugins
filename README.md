@@ -40,6 +40,7 @@ workspace access, the [Attio MCP server](https://docs.attio.com/mcp/overview).
 | `attio`     | [`review-historic-pipeline`](plugins/attio/skills/review-historic-pipeline/SKILL.md)         | Analyze past sales performance in Attio over a period, such as last week, month or quarter, covering pipeline created, deals won and lost, win rate, deal size and sales cycle, and meetings held on request. |
 | `attio`     | [`review-pipeline-forecast`](plugins/attio/skills/review-pipeline-forecast/SKILL.md)         | Check whether the sales forecast in Attio holds up for a period, such as this month or quarter, for the user or their team.                                                                                   |
 | `attio-dev` | [`build`](plugins/attio-dev/skills/build/SKILL.md)                                           | Plans and builds new Attio apps and app features with the App SDK (the `attio` npm package).                                                                                                                  |
+| `attio-dev` | [`design-app-ui`](plugins/attio-dev/skills/design-app-ui/SKILL.md)                           | Builds Attio app UI with `attio/client`, including record, bulk and object actions, widgets, record tabs, pages, dialogs, forms, toasts, settings pages, GraphQL queries and charts.                          |
 
 <!-- END GENERATED: skills -->
 
