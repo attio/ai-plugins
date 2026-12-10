@@ -1,6 +1,6 @@
 # Attio for developers
 
-The Attio for developers plugin helps coding agents build on [Attio](https://attio.com). Its skills cover building and reviewing Attio apps with the [App SDK](https://docs.attio.com/sdk/overview), the REST API and MCP.
+The Attio for developers plugin helps coding agents build [Attio apps](https://docs.attio.com/sdk/overview) with the App SDK. Its skills cover planning an app, building each part of it and reviewing it.
 
 The plugin only adds skills. It doesn't connect to your Attio workspace or to any other service.
 
@@ -18,3 +18,5 @@ In Codex:
 codex plugin marketplace add attio/ai-plugins
 codex plugin add attio-dev@attio
 ```
+
+The skills read the [Attio docs](https://docs.attio.com) as they work. They work best with the [Attio docs MCP server](https://docs.attio.com/sdk/guides/ai), which new apps already set up in `.mcp.json`.
