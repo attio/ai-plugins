@@ -46,6 +46,7 @@ workspace access, the [Attio MCP server](https://docs.attio.com/mcp/overview).
 | `attio-dev` | [`review-app`](plugins/attio-dev/skills/review-app/SKILL.md)                                 | Reviews Attio app code built with the App SDK, from a diff or pull request to a whole app before App Store submission, and reports findings with file:line, severity and fix, plus a verdict.                          |
 | `attio-dev` | [`review-app-listing`](plugins/attio-dev/skills/review-app-listing/SKILL.md)                 | Reviews an Attio App Store listing before it's submitted.                                                                                                                                                              |
 | `attio-dev` | [`write-api-client`](plugins/attio-dev/skills/write-api-client/SKILL.md)                     | Writes the server code in an Attio app that calls a third-party service's API.                                                                                                                                         |
+| `attio-dev` | [`write-app-listing`](plugins/attio-dev/skills/write-app-listing/SKILL.md)                   | Writes the App Store listing for an Attio app from its code, README and the developer's answers.                                                                                                                       |
 
 <!-- END GENERATED: skills -->
 
