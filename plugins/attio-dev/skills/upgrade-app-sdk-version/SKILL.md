@@ -12,8 +12,7 @@ From 1.0.0, `attio` follows semantic versioning: minor and patch releases break 
 ## 1. Read the versions
 
 - **Installed:** `node_modules/attio/package.json`, and the range in the app's `package.json`. Apps made from the template depend on `"attio": "latest"`, which floats to the newest version on every fresh install, including a new major. Installing a specific version replaces it with a caret range such as `^1.x.y`—let the user know.
-- **Target:** the version the user asked for, or else the version on the `latest` dist-tag. Never another tag, such as `alpha`, unless the user asks.
-- **A new major can break the app,** and so can moving from a `0.0.1-experimental.<date>` build to 1.x. After installing it, list what its changelog breaks in this app before you change any code. If the user named that version themselves and nothing breaks, go ahead. Otherwise show the list and wait for them to agree. If they don't, revert the install.
+- **Target:** the version the user asked for, or else the version on the `latest` dist-tag, and if that's a new major, ask first. Never another tag, such as `alpha`, unless the user asks.
 - **Keep the upgrade on its own:** no feature work, other dependency upgrades or folder-structure migration in the same change. If the git tree has uncommitted changes, ask first.
 
 ## 2. Install and read the changelog
