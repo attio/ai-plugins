@@ -71,7 +71,7 @@ A bug members will hit, or something the App Store code review rejects.
 
 `write-api-client`
 
-- `conn-getter-in-try`: a connection getter, or a call to a function that reads one, sits inside `try`, `.catch()` or `fromPromise`
+- `conn-getter-in-try`: a connection getter, or a call to a function that reads one, sits inside `try`, `.catch()` or a wrapper that turns a rejection into a value
 - `unbounded-loop`: pagination or fan-out has no time budget under the 30-second limit
 
 `add-app-logging`
