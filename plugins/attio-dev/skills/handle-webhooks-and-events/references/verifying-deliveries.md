@@ -13,7 +13,7 @@ Use what the vendor documents, in this order of preference:
 3. **A secret token in the URL** you registered, as a last resort. Check it like a shared secret, and never log `req.url`.
 
 - **Verify the raw body.** Parsing and re-serializing JSON changes the bytes, so the signature won't match.
-- **Store secrets where only the server can read them.** A secret per connection goes in `kv`. One secret for the whole app goes in an environment variable (`build-app` skill). Never in block config or workspace settings.
+- **Store secrets where only the server can read them.** A secret per connection goes in `kv`. One secret for the whole app goes in an environment variable (`build` skill). Never in block config or workspace settings.
 - **Generate a secret** with `crypto.randomUUID()`. Join two for more length.
 - **Verify requests cryptographically rather than by IP.** Sender IP headers aren't forwarded to webhook handlers.
 - **A trigger or finish handler returns `{type: "no-op"}` for a failed check,** not a `401`.
