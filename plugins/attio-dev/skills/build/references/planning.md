@@ -16,6 +16,8 @@ For a single feature, in a new app or an existing one, skip what the prompt and 
 
 Ask in rounds of at most four questions, always with the host's question tool when it has one. Ask only questions whose answer changes the plan, each with concrete options and a recommended default. Skip what the request already answers, and combine the remaining rounds when they're short. After each round, say what you've decided and why.
 
+Keep the questions about the problem, the people and the data. Don't ask the user to choose surfaces or components, such as a record action or a widget: you propose those in the design ([section 3](#3-choose-surfaces)).
+
 1. **Where users work, and who acts.** Inside Attio means an App SDK app. Inside the vendor's product means a REST API app with OAuth. Often it's both, and the plan says which part goes where. Who acts (a rep, an admin, ops or no one) determines whether you need actions, settings or workflow blocks.
 2. **Requirements as tasks:** "As a <who>, when <moment>, I want <result>". Map each task to a capability in [capabilities.md](capabilities.md), or explain why it isn't possible and offer an alternative. The task the user ranks first is step 1 of the build order.
 3. **Vendor details** that research didn't settle.
