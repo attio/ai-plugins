@@ -1,11 +1,12 @@
 ---
 name: design-app-ui
 description: Builds Attio app UI with `attio/client`, including record, bulk and object actions, widgets, record tabs, pages, dialogs, forms, toasts, settings pages, GraphQL queries and charts. Use when code touches `extension.tsx`, `page.tsx`, `src/app/settings/`, `showDialog`, `useForm`, `useQuery` or an `attio/client` component.
+user-invocable: false
 ---
 
 # Design Attio app UI
 
-Attio decides where `attio/client` components go and drops the ones a surface doesn't support, so UI that type-checks can still render nothing. The `build-app` skill covers planning surfaces and general rules for client code, and `build-workflow-blocks` covers configurators.
+Attio decides where `attio/client` components go and drops the ones a surface doesn't support, so UI that type-checks can still render nothing. The `build` skill covers planning surfaces and general rules for client code, and `build-workflow-blocks` covers configurators.
 
 Each surface, hook and component has a docs page under `/sdk/`, such as `/sdk/extensions/record-widget` or `/sdk/components/card`. Read the reference for the part you're building:
 
