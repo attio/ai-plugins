@@ -4,7 +4,7 @@ Read this file before you write a `fetch` wrapper or combine calls with `@attio/
 
 Docs: `/sdk/guides/making-http-requests`, `/sdk/data-fetching/use-async-cache`, `/sdk/workflows/define-workflow-block-execute`, `/sdk/workflows/error-handling`.
 
-The vendor is a made-up email tool, Example. `ExampleError` and `errorFromStatus` are the error union and status mapping the `write-api-client` skill describes. `getExampleErrorMessage` turns an error into the text users see (`build-app` skill). Adjust paths and names to match the app.
+The vendor is a made-up email tool, Example. `ExampleError` and `errorFromStatus` are the error union and status mapping the `write-api-client` skill describes. `getExampleErrorMessage` turns an error into the text users see (`build` skill). Adjust paths and names to match the app.
 
 ## The `fetch` wrapper
 
