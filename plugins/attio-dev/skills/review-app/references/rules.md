@@ -74,7 +74,7 @@ A bug members will hit, or something the App Store code review rejects.
 - `conn-getter-in-try`: a connection getter, or a call to a function that reads one, sits inside `try`, `.catch()` or `fromPromise`
 - `unbounded-loop`: pagination or fan-out has no time budget under the 30-second limit
 
-`use-attio-fetchable`
+`use-attio-fetchable` (only if the app imports `@attio/fetchable`)
 
 - `fetchable-async-callback`: `map` gets an `async` callback, `fromThrowable` wraps an `async` function, or `map` and `bind` get a promise
 
@@ -123,7 +123,7 @@ Wrong in edge cases.
 - `retry-unbounded`: retries or waits can run past the handler's time limit
 - `error-not-data`: a block handler, webhook or caller has to branch on a failure, but only gets a thrown `Error` or free text to match on
 
-`use-attio-fetchable`
+`use-attio-fetchable` (only if the app imports `@attio/fetchable`)
 
 - `fetchable-wrap-result`: `fromPromise` or `fromThrowable` wraps a function that already returns a result
 

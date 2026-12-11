@@ -32,6 +32,7 @@ Where the installed types (`node_modules/attio/dist/types/`) differ from the ski
 
 - A broken platform rule (SDK, runtime, published ids), something Attio's App Store code review rejects (`/share/code-review`), or a real bug or security problem. If no rule in the index covers it, use the id `unlisted` with a severity matching its impact.
 - Style isn't a finding, even where a skill suggests a pattern: naming, file layout, the choice of library or logger, how errors are modelled, comments, tests. If the app has its own convention and the change breaks it, that's LOW at most.
+- Not using `@attio/fetchable` isn't a finding.
 - A surface that looks like the wrong choice, or an assumption you can't check (how the vendor paginates, what its `404` means), is a question, not a finding.
 - A clean area gets no findings.
 
