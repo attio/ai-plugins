@@ -2,7 +2,7 @@
 
 Read this file when you choose surfaces for a plan. Each pattern is a starting point to adjust to the requirements, not a checklist.
 
-Docs: `/sdk/workflow-blocks/overview`, `/guides/building-workflow-blocks`, `/sdk/extensions/overview`, `/sdk/pages/overview`, `/sdk/guides/receiving-http-requests`, `/rest-api/overview`, `/mcp/overview`.
+Docs: `/sdk/workflow-blocks/overview`, `/guides/building-workflow-blocks`, `/sdk/extensions/overview`, `/sdk/pages/overview`, `/sdk/guides/receiving-http-requests`, `/rest-api/overview`.
 
 Choose surfaces based on how the app is used: workflow blocks for automation, record or bulk actions for manual actions, record tabs, widgets or app pages for displaying data, and workspace settings when admins configure shared options.
 
@@ -17,7 +17,6 @@ The ids below are examples.
 - **Documents and e-signature:** A `send-document` record action on deals, with a dialog to pick the template and recipients. A trigger block (or a webhook handler that updates the deal over the REST API) for signed, viewed and declined events. A record tab showing each document's status.
 - **Calling and meeting notes:** A webhook handler that receives "call ended" or "recording ready" events and creates a phone call activity, meeting or call recording over the REST API, linked to the person. Record actions such as `call-now`. Call recording text actions. Usually a user connection, because calls belong to the rep.
 - **Analytics:** An app page with charts for workspace-wide metrics, and a record tab for metrics about a single account. A warehouse sync belongs outside the SDK, as a REST API app.
-- **AI agents:** Attio's MCP server (`https://mcp.attio.com/mcp`) for an assistant acting as the signed-in member, or the REST API with OAuth for an agent platform on its own servers. Use an SDK app only for what happens inside Attio, such as a deferred step that hands a record to the agent and waits for its response.
 
 ## How the webhook URL model shapes trigger design
 

@@ -1,6 +1,6 @@
 ---
 name: build
-description: Plans and builds Attio apps and app features with the App SDK (the `attio` npm package), from a new app to a change in an existing one. Use first for any Attio app task or question, such as checking what Attio can do or adding actions, widgets, workflow blocks or server functions.
+description: Plans and builds new Attio apps and app features with the App SDK (the `attio` npm package). Use when the user wants to build an app or add a feature to one, such as an action, widget, workflow block or settings page, or asks whether an Attio app can do something. Not for small fixes or edits to existing code.
 ---
 
 # Build an Attio app or feature
@@ -16,7 +16,7 @@ Attio apps run in Attio's sandboxed runtimes, so code that type-checks can still
 
 ## 1. Plan
 
-Plan before writing or scaffolding any code. Skip to [Build](#2-build) when the user asks to, or for a small change whose surface and approach are already clear.
+Plan before writing or scaffolding any code. Skip to [Build](#2-build) when the user asks to, or when the feature's surface and approach are already clear.
 
 1. **Read the repo.**
    - No app yet: it's a new app ([references/workflow.md](references/workflow.md)).
