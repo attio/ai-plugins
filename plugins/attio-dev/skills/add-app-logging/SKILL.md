@@ -6,7 +6,7 @@ user-invocable: false
 
 # Add logging to an Attio app
 
-Server logs are the only record of what an app did in a customer's workspace. Attio's app review rejects apps that log personal data (`/share/code-review`). Error text that users see is in the `build-app` skill.
+Server logs are the only record of what an app did in a customer's workspace. Attio's app review rejects apps that log personal data (`/share/code-review`). Error text that users see is in the `build` skill.
 
 ## Where logs go
 
