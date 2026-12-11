@@ -11,7 +11,7 @@ The `build` skill covers the runtimes, environment variables and the error text 
 ## 1. Read first
 
 - **The vendor's API reference** for every endpoint you call: auth, shapes, error format, pagination and rate limits.
-- **The app's existing client and result type.** Extend them. If the app uses `@attio/fetchable`, load the `use-attio-fetchable` skill. If the app has neither, a plain `{ok: true; value} | {ok: false; error}` union is enough.
+- **The app's existing client and result type.** Extend them. If the app has neither, a plain `{ok: true; value} | {ok: false; error}` union is enough.
 - **Docs:** `/sdk/guides/making-http-requests`, `/sdk/guides/authenticating-to-external-services`, `/sdk/server/connections/connections`, `/sdk/server/server-functions`, `/sdk/server/available-globals`.
 
 ## 2. Where vendor calls live
@@ -27,7 +27,7 @@ Attio stores the credential, runs the OAuth 2.0 flow and refreshes the token. Co
 - **Connections are configured in the developer console,** in the app's Connections tab, not in code: user or workspace, secret or OAuth 2.0, the OAuth client and scopes. Tell the user exactly what to set there. An OAuth connection needs `https://app.attio.com/apps/<app-slug>/oauth2/response` registered as a redirect URL with the vendor.
 - **User or workspace.** `getUserConnection()` returns the connection of the member who triggered the run, and any member can set one up. Use it when the vendor grants access per person or actions should be attributed to them. `getWorkspaceConnection()` returns the one connection the workspace shares, which only admins can set up. A step block that reads a user connection sets `requireUserConnection` (`build-workflow-blocks`).
 - **Call connection getters outside `try` blocks.** When nothing is connected, the getter throws an `AttioError`, and Attio prompts the member to connect. Catching it turns that prompt into a generic error instead. The getters never return `null`.
-- **Let that throw propagate straight to Attio across every caller.** Keep connection-reading calls out of `try`, `.catch()` and `fromPromise`, on both the server and client. The simplest pattern is for the handler to call the getter first, then pass the connection to code that can fail.
+- **Let that throw propagate straight to Attio across every caller.** Keep connection-reading calls out of `try`, `.catch()` and wrappers that turn a rejection into a value, on both the server and client. The simplest pattern is for the handler to call the getter first, then pass the connection to code that can fail.
 - **`connection-added` and `connection-removed` use their `connection` argument,** because the getters can't see a connection that isn't saved yet (`handle-webhooks-and-events`). So client functions take the connection as a parameter.
 - **Call the getters with no argument.**
 - **A secret connection holds one string.** If the vendor needs several values, such as a key and a secret, choose one format (for example `KEY:SECRET`), describe it in the connection's setup text, and return an error the user can act on when it doesn't parse.

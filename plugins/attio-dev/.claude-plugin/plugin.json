@@ -1,7 +1,7 @@
 {
   "name": "attio-dev",
   "displayName": "Attio for developers",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "description": "Plan, build and review Attio apps with the App SDK.",
   "author": {
     "name": "Attio",
