@@ -8,7 +8,7 @@ Docs: `/share/code-review`, `/share/publishing-to-the-app-store`.
 
 Security, privacy, or breaking existing installs.
 
-`build-app`
+`build`
 
 - `secret-in-client`: a secret is in client code, workspace settings or a committed file
 - `published-id-renamed`: a published id is renamed or removed (extension, block, page folder, record tab, config key, enum value, outcome, setting)
@@ -31,7 +31,7 @@ Security, privacy, or breaking existing installs.
 
 A bug members will hit, or something the App Store code review rejects.
 
-`build-app`
+`build`
 
 - `process-in-client`: client code, or a module it imports, reads `process` or `process.env`
 - `client-not-attio`: client code uses HTML tags, CSS, the DOM or `fetch` instead of `attio/client` and server functions
@@ -87,7 +87,7 @@ A bug members will hit, or something the App Store code review rejects.
 
 Wrong in edge cases.
 
-`build-app`
+`build`
 
 - `raw-error-shown`: members see a status code, raw JSON, a vendor's message, a stack trace or an internal code
 - `env-unchecked`: an environment variable is read without handling `undefined`
@@ -136,4 +136,4 @@ Nits. They never block.
 - `log-level` (`add-app-logging`): a failure is logged at `log`, or an expected case at `error`
 - `widget-empty` (`design-app-ui`): a widget shows nothing, instead of a clear state, when there's no data
 - `module-cache` (`design-app-ui`): client code caches in a module-level `Map` instead of `useAsyncCache`
-- `sdk-outdated` (`build-app`): `attio` is older than the latest release
+- `sdk-outdated` (`build`): `attio` is older than the latest release

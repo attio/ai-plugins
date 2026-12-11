@@ -1,5 +1,5 @@
 ---
-name: review-app
+name: review-code
 description: Reviews Attio app code built with the App SDK, from a diff or pull request to a whole app before App Store submission, and reports findings with file:line, severity and fix, plus a verdict. Use when asked to review an Attio app, PR or change, or whether it's ready to merge, release or submit.
 ---
 
@@ -18,7 +18,7 @@ Read [references/rules.md](references/rules.md), then load the skill for each ar
 
 | The code has                                                                               | Load                         |
 | ------------------------------------------------------------------------------------------ | ---------------------------- |
-| Anything: runtimes, entry points, published ids, secrets, error text, deprecated APIs      | `build-app`                  |
+| Anything: runtimes, entry points, published ids, secrets, error text, deprecated APIs      | `build`                      |
 | `extension.tsx`, `page.tsx`, dialogs, forms, widgets, record tabs, settings pages, GraphQL | `design-app-ui`              |
 | Files in `src/app/blocks/`                                                                 | `build-workflow-blocks`      |
 | `*.webhook.ts`, `*.event.ts`, `kv`, signature checks                                       | `handle-webhooks-and-events` |

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Review App"
+  display_name: "Review Code"
   short_description: "Review Attio app code, PRs and App Store submissions"
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"

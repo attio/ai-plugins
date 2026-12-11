@@ -35,4 +35,4 @@ Then tell the user what happens next:
 - **App Store app:** the new version stays private until the user clicks Publish on the Versions tab in the developer console, which submits it for review.
 - **New scopes:** an admin in each workspace must approve them. Until then, that workspace keeps the previous version.
 
-For an App Store submission, run `review-app` over the whole app first.
+For an App Store submission, run `review-code` over the whole app first.
