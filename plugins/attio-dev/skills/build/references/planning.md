@@ -2,19 +2,19 @@
 
 Read this file when starting a new Attio app or adding a feature whose surfaces, connections or data flow aren't settled yet. Don't write code or scaffold an app until the plan is agreed (or the user asks to skip planning).
 
-For a single feature in an existing repo, skip what the repo already answers, ask only what matters for that feature, and keep the plan short.
+For a single feature, in a new app or an existing one, skip what the prompt and repo already answer, ask only what matters for that feature, and keep the plan short.
 
 ## 1. Settle what you can before asking
 
-1. **Start from the prompt and the repo.** Open your first reply by listing what's already clear from the prompt and repo, such as "User connection with OAuth: each rep connects their own Acme account". Treat those as decided and don't ask about them.
-2. **Ask for the company name, domain and role** if you don't have them. The role sets the plan's defaults: a vendor building for its own product (usually published on the App Store), an Attio customer building for its own workspace, or an agency building for a client (both usually private apps).
-3. **Research, and say what you're looking up:** the vendor's developer docs, whether the app is already at `https://attio.com/apps/<slug>` (if so, this is an update, so be particularly aware of any breaking changes), and similar apps in its category. Share what you find (with sources) instead of asking. If you can't reach the web, say so once and ask the user.
+1. **Start from the prompt and the repo.** Treat what they already answer as decided, such as "User connection with OAuth: each rep connects their own Acme account", and don't ask about it. Record those decisions in the plan instead of describing the repo.
+2. **Work out the role** from the request, or ask if it isn't clear. The role sets the plan's defaults: a vendor building for its own product (usually published on the App Store), an Attio customer building for its own workspace, or an agency building for a client (both usually private apps). Ask for the company name and domain only when research needs them, such as for a vendor's App Store app. They're free text, so ask in plain text.
+3. **Research, and say what you're looking up:** the vendor's developer docs, whether an app for the vendor is already at `https://attio.com/apps/<slug>`, and similar apps in its category. If the user built that app, this is an update, so watch for breaking changes. Otherwise, say how the new app differs from it. For an app with no vendor, research only Attio's docs. If the request names something Attio may not support, such as a calendar view, check the docs for it too. Share what you find (with sources) instead of asking. If you can't reach the web, say so once and ask the user.
 
-[interview.md](interview.md) has the role defaults, what to research and the questions for each round. Read it before you ask anything.
+[interview.md](interview.md) has the role defaults, what to research and the round 4 questions. Read it before you ask anything.
 
 ## 2. Interview
 
-Ask in rounds of at most four questions, using the host's question tool if it has one. Ask only questions whose answer changes the plan, each with concrete options and a recommended default. After each round, say what you've decided and why.
+Ask in rounds of at most four questions, always with the host's question tool when it has one. Ask only questions whose answer changes the plan, each with concrete options and a recommended default. Skip what the request already answers, and combine the remaining rounds when they're short. After each round, say what you've decided and why.
 
 1. **Where users work, and who acts.** Inside Attio means an App SDK app. Inside the vendor's product means a REST API app with OAuth. Often it's both, and the plan says which part goes where. Who acts (a rep, an admin, ops or no one) determines whether you need actions, settings or workflow blocks.
 2. **Requirements as tasks:** "As a <who>, when <moment>, I want <result>". Map each task to a capability in [capabilities.md](capabilities.md), or explain why it isn't possible and offer an alternative. The task the user ranks first is step 1 of the build order.
@@ -42,7 +42,7 @@ Write it in the chat unless the user asks for a file:
 6. **Workspace settings:** what admins configure.
 7. **App Store** (skip for a private app): category, similar apps and how this one differs.
 8. **Open questions:** what's still unknown and who can answer it.
-9. **Build order:** smallest useful piece first, naming the skill for each step. Once the plan is agreed, build step by step using `build-app` and the skill for each area.
+9. **Build order:** smallest useful piece first, naming the skill for each step. Once the plan is agreed, build step by step using `build` and the skill for each area.
 
 ## Rules
 

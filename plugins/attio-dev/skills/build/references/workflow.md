@@ -6,8 +6,9 @@ Docs: `/sdk/guides/creating-an-app`, `/sdk/guides/folder-structure-migration`, `
 
 ## New app
 
-1. Ask the user to run `npm create attio@latest <app-slug>` in their terminal. Without `@latest`, npm may use an old cached template. If `<app-slug>` doesn't exist yet, the CLI prompts interactively to pick a developer account, name the app and create it (a developer account must exist first at `https://build.attio.com`).
-2. Rename or delete the template's example extension.
+1. If the project doesn't exist yet, or it's only an older template's example, ask the user to run `npm create attio@latest <app-slug>` in their terminal, in a new folder. An app slug that already exists is reused, not created again. Without `@latest`, npm may use an old cached template. If `<app-slug>` doesn't exist yet, the CLI prompts interactively to pick a developer account, name the app and create it (a developer account must exist first at `https://build.attio.com`).
+2. Install dependencies with `npm install`, or the package manager the user chose.
+3. Rename or delete the template's example extension.
 
 Connections and their OAuth scopes, production environment variables and the listing exist only in the developer console. Tell the user exactly what to set there.
 
@@ -16,7 +17,7 @@ Connections and their OAuth scopes, production environment variables and the lis
 Older apps register entry points in `src/app.ts` and settings in `src/app.settings.ts`.
 
 - Make the change in the app's current layout. Don't migrate as a side effect, and never define settings in both layouts.
-- Suggest `attio migrate folder-structure` as a separate step. It shows a plan before it changes anything, and needs a clean git working tree.
+- Migrating is its own step: `attio migrate folder-structure`. It shows a plan before it changes anything, and needs a clean git working tree.
 
 ## Develop
 
@@ -26,7 +27,7 @@ Older apps register entry points in `src/app.ts` and settings in `src/app.settin
 
 ## Ship
 
-Run `attio version create` only when the user asks to release. First run the app's checks, and compare published ids with the last released version (`build-app` lists them).
+Run `attio version create` only when the user asks to release. First run the app's checks, and compare published ids with the last released version (`build` lists them).
 
 Then tell the user what happens next:
 
