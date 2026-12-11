@@ -49,7 +49,7 @@ Plan before writing or scaffolding any code. Skip to [Build](#2-build) when the 
 
 4. **Build in the agreed order,** smallest useful piece first, following the [rules below](#rules-that-always-apply). Read [references/testing.md](references/testing.md) before you add or fix tests.
 5. **Validate.** Run the app's checks, fix what they report and rerun until they pass. The template includes `build` (`attio build`: type-checks, verifies entry points and generates GraphQL types), `format:check` and `lint:fix` (which includes Attio's lint rules). Run any others the app has, such as `test`.
-6. **Review and report.** Before reporting a new feature as done, review it with the `review-app` skill. Report each check as passed, failed or not run. Only a person can click through Attio, so give the exact steps to test the change. Ship a version only when the user asks ([references/workflow.md](references/workflow.md)).
+6. **Review and report.** Before reporting a new feature as done, review it with the `review-code` skill. Report each check as passed, failed or not run. Only a person can click through Attio, so give the exact steps to test the change. Ship a version only when the user asks ([references/workflow.md](references/workflow.md)).
 
 ## Rules that always apply
 
