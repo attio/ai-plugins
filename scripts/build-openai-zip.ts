@@ -13,7 +13,7 @@ await mkdir(outDir, { recursive: true });
 for (const plugin of config.plugins.filter((p) => p.listed)) {
   const files = await collectUploadFiles(join(ROOT, "plugins", plugin.name));
   const zip = buildZip(files);
-  const name = `${plugin.name}-${config.version}.zip`;
+  const name = `${plugin.name}-${plugin.version}.zip`;
   await writeFile(join(outDir, name), zip);
   const sha256 = createHash("sha256").update(zip).digest("hex");
   console.log(`dist/${name}  ${files.length} files  ${zip.byteLength} bytes  sha256 ${sha256}`);

@@ -73,7 +73,7 @@ jobs:
 
   version:
     name: Version raised
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

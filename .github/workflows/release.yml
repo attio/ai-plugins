@@ -1,7 +1,7 @@
 name: Release
 
-# Called by CI after all checks pass for a push to main. When `version` in plugin.config.ts has no tag yet,
-# it builds the OpenAI upload ZIP and publishes it as a GitHub release, tagged `v<version>`.
+# Called by CI after a push to main passes its checks. When attio's `version` has no `v<version>` tag yet, publishes
+# a GitHub release with the OpenAI upload ZIP.
 on:
   workflow_call:
 
@@ -33,7 +33,7 @@ jobs:
       - name: Find the release tag
         id: tag
         run: |
-          tag="v$(node --input-type=module -e 'const { default: config } = await import("./plugin.config.ts"); console.log(config.version)')"
+          tag="v$(node --input-type=module -e 'const { default: config } = await import("./plugin.config.ts"); console.log(config.plugins.find((p) => p.name === "attio").version)')"
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
             echo "$tag already exists, so there's nothing to release."
           else

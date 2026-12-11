@@ -26,7 +26,6 @@ const chatgptLongDescription = [
 ].join("\n");
 
 export default defineConfig({
-  version: "1.0.27",
   repository: "attio/ai-plugins",
   author: { name: "Attio", url: "https://attio.com" },
   license: "PolyForm-Shield-1.0.0",
@@ -45,6 +44,7 @@ export default defineConfig({
   plugins: [
     {
       name: "attio",
+      version: "1.0.27",
       displayName: "Attio",
       description: "Build pipeline, advance deals, and grow accounts.",
       keywords,
@@ -71,6 +71,7 @@ export default defineConfig({
     },
     {
       name: "attio-dev",
+      version: "1.0.27",
       displayName: "Attio for developers",
       description: "Build and review Attio apps with the App SDK, REST API and MCP.",
       keywords: [...keywords, "app-sdk", "rest-api", "mcp", "developer-tools"],

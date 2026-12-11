@@ -131,8 +131,8 @@ async function codex(): Promise<void> {
         const out = JSON.parse(run("codex", ["plugin", "add", `${plugin.name}@${marketplace}`, "--json"], env)) as {
           version?: string;
         };
-        if (out.version !== config.version)
-          throw new Error(`installed version ${out.version}, expected ${config.version}`);
+        if (out.version !== plugin.version)
+          throw new Error(`installed version ${out.version}, expected ${plugin.version}`);
       });
     }
     // Codex drops an MCP server with an invalid entry instead of failing the install, so check the list.
