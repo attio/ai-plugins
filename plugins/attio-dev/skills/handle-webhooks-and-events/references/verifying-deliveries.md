@@ -1,6 +1,6 @@
-# Verifying deliveries and the runtime `crypto`
+# Verifying deliveries
 
-Read this file when writing or changing webhook, trigger or finish request verification, or any server code using `crypto`, `timingSafeEqual`, `atob` or `TextDecoder`.
+Read this file when writing or changing webhook, trigger or finish request verification, or any server code using `crypto` or `timingSafeEqual`.
 
 Docs: `/sdk/server/available-globals`, `/sdk/server/timing-safe-equal`, `/share/code-review`.
 
@@ -8,49 +8,34 @@ Docs: `/sdk/server/available-globals`, `/sdk/server/timing-safe-equal`, `/share/
 
 Use what the vendor documents, in this order of preference:
 
-1. **An HMAC signature** of the body, in a header such as `X-Acme-Signature`. Verify it with `crypto.subtle.verify`.
-2. **A shared secret** the vendor echoes back, such as a token header you chose when you registered the webhook. Compare it with `timingSafeEqual` from `attio/server`.
-3. **A secret token in the URL** you registered, as a last resort. Compare it with `timingSafeEqual` too, and never log `req.url`.
+1. **An HMAC signature** of the body, in a header such as `X-Acme-Signature`, sent as [hex](#hmac-signature-in-hex) or [base64](#hmac-signature-in-base64).
+2. **A [shared secret](#shared-secret) the vendor echoes back,** such as a token header you chose when you registered the webhook.
+3. **A secret token in the URL** you registered, as a last resort. Check it like a shared secret, and never log `req.url`.
 
 - **Verify the raw body.** Parsing and re-serializing JSON changes the bytes, so the signature won't match.
 - **Store secrets where only the server can read them.** A secret per connection goes in `kv`. One secret for the whole app goes in an environment variable (`build-app` skill). Never in block config or workspace settings.
-- **Generate a secret** with `crypto.randomUUID()`. Join two for more length. `crypto.getRandomValues()` doesn't exist on the server.
+- **Generate a secret** with `crypto.randomUUID()`. Join two for more length.
 - **Verify requests cryptographically rather than by IP.** Sender IP headers aren't forwarded to webhook handlers.
 - **A trigger or finish handler returns `{type: "no-op"}` for a failed check,** not a `401`.
+- **Never compare signatures or secrets with `===`.** Use `timingSafeEqual` from `attio/server` or `crypto.subtle.verify`.
 
-## What the server `crypto` can do
+## The server runtime
 
-The server runtime provides a partial Web Crypto `crypto` global. It's part of Attio's runtime rather than the `attio` package, so it behaves the same across app versions.
+The server runtime isn't Node. It has a partial Web Crypto `crypto` global, `TextEncoder`, `TextDecoder` and `atob`. Node examples need rewriting:
 
-| Works                                                          | Doesn't                                                                                     |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `crypto.randomUUID()`                                          | `crypto.getRandomValues()`: not defined, so it throws a `TypeError` although it type-checks |
-| `crypto.subtle.importKey("raw", ...)` for HMAC keys            | `encrypt`, `decrypt`, `exportKey`, `deriveKey`, `deriveBits`, `wrapKey`, `unwrapKey`        |
-| `crypto.subtle.sign` and `crypto.subtle.verify` with `"HMAC"`  | `generateKey` for key pairs such as RSA or ECDSA                                            |
-| `crypto.subtle.digest("SHA-256", ...)`                         | Reading a key's `type`, `algorithm` or `usages`: the key is an opaque handle                |
-| `crypto.subtle.generateKey` for secret keys, such as HMAC keys | Node's `crypto` module, and npm packages that need it or `getRandomValues`                  |
+- **There's no `Buffer`.** Use `new TextEncoder().encode(text)` for bytes, and the patterns below for hex and base64.
+- **`crypto.getRandomValues()` isn't defined,** although it type-checks. Calling it throws a `TypeError`.
+- **Node's `crypto` module doesn't exist,** so npm packages that need it don't work.
+- **A failed `crypto.subtle` call rejects with a string, not an `Error`.** Log it as a string.
 
-- **If a vendor signs with a public key** (ECDSA or Ed25519), test key import and verification in a development workspace before building on it.
-- **A failed `crypto.subtle` call rejects with a string, not an `Error`,** so there's no `error.name` to check. Log it as a string.
+## HMAC signature in hex
 
-## Bytes without `Buffer`
-
-There's no `Buffer`. Rewrite Node examples with these:
-
-- **Text to bytes:** `new TextEncoder().encode(text)`.
-- **Bytes to text:** `new TextDecoder().decode(bytes)`. It only accepts a `Uint8Array`, so wrap an `ArrayBuffer` first: `decode(new Uint8Array(buffer))`. Passing an `ArrayBuffer` directly throws a `TypeError`.
-- **Hex:** parse two characters at a time, after checking the length is even and every character is hex (example below).
-- **Base64:** `Uint8Array.from(atob(value), (char) => char.charCodeAt(0))`. `atob` throws on invalid input, so catch it and treat the signature as invalid.
-- **Base64url:** replace `-` with `+` and `_` with `/`, and pad with `=` to a multiple of 4, then decode as base64.
-
-## Verify an HMAC signature
-
-Decode the vendor's signature to bytes and let `crypto.subtle.verify` compare. It compares in constant time, so you don't need `timingSafeEqual` as well. Never compare hex or base64 strings with `===`. Strip any prefix the vendor adds, such as `sha256=`.
-
-This verifies an HMAC-SHA256 signature sent as hex in `X-Acme-Signature`:
+Sign the body, convert the result to hex, and compare it with the received signature. Strip any prefix the vendor adds, such as `sha256=`.
 
 ```ts
 // src/acme/verify-signature.ts
+import { timingSafeEqual } from "attio/server";
+
 const encoder = new TextEncoder();
 
 export async function isValidAcmeSignature({
@@ -62,22 +47,18 @@ export async function isValidAcmeSignature({
   signature: string | null;
   secret: string;
 }): Promise<boolean> {
-  const signatureBytes = signature === null ? null : hexToBytes(signature.replace(/^sha256=/, ""));
-  if (signatureBytes === null) return false;
+  if (signature === null) return false;
 
   const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, [
-    "verify",
+    "sign",
   ]);
-  return crypto.subtle.verify("HMAC", key, signatureBytes, encoder.encode(body));
+  const expected = encoder.encode(toHex(await crypto.subtle.sign("HMAC", key, encoder.encode(body))));
+  const received = encoder.encode(signature.replace(/^sha256=/, "").toLowerCase());
+  return received.byteLength === expected.byteLength && timingSafeEqual(received, expected);
 }
 
-function hexToBytes(hex: string): Uint8Array<ArrayBuffer> | null {
-  if (hex.length === 0 || hex.length % 2 !== 0 || !/^[0-9a-f]+$/i.test(hex)) return null;
-  const bytes = new Uint8Array(hex.length / 2);
-  for (let i = 0; i < bytes.length; i++) {
-    bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
-  }
-  return bytes;
+function toHex(bytes: ArrayBuffer): string {
+  return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 ```
 
@@ -105,9 +86,44 @@ export async function verifyAcmeDelivery(req: Request, body: string): Promise<bo
 
 `webhook-records.ts` is in [connection-events.md](connection-events.md).
 
-## Check a shared secret
+## HMAC signature in base64
 
-`timingSafeEqual` takes an `ArrayBuffer` or a view such as a `Uint8Array`, and throws a `TypeError` for a string. It throws a `RangeError` when the byte lengths differ, so compare lengths first. A length mismatch only reveals the length.
+Decode the signature and let `crypto.subtle.verify` compare it. `atob` throws on invalid input, so treat that as an invalid signature.
+
+```ts
+// src/acme/verify-signature.ts
+const encoder = new TextEncoder();
+
+export async function isValidAcmeSignature({
+  body,
+  signature,
+  secret,
+}: {
+  body: string;
+  signature: string | null;
+  secret: string;
+}): Promise<boolean> {
+  const signatureBytes = signature === null ? null : fromBase64(signature);
+  if (signatureBytes === null) return false;
+
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, [
+    "verify",
+  ]);
+  return crypto.subtle.verify("HMAC", key, signatureBytes, encoder.encode(body));
+}
+
+function fromBase64(value: string): Uint8Array<ArrayBuffer> | null {
+  try {
+    return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
+  } catch {
+    return null;
+  }
+}
+```
+
+## Shared secret
+
+`timingSafeEqual` takes bytes, not strings, and throws a `RangeError` when the lengths differ, so encode both and compare lengths first.
 
 ```ts
 // src/acme/verify-token.ts
