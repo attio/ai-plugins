@@ -44,7 +44,6 @@ Plan before writing or scaffolding any code. Skip to [Build](#2-build) when the 
    | Workflow trigger or step blocks (`src/app/blocks/`)                                       | `build-workflow-blocks`      |
    | `*.webhook.ts`, `*.event.ts`, the `kv` store                                              | `handle-webhooks-and-events` |
    | Calls to a third-party API, connections                                                   | `write-api-client`           |
-   | Code that imports `@attio/fetchable`                                                      | `use-attio-fetchable`        |
    | Any log line                                                                              | `add-app-logging`            |
 
 4. **Build in the agreed order,** smallest useful piece first, following the [rules below](#rules-that-always-apply). Read [references/testing.md](references/testing.md) before you add or fix tests.

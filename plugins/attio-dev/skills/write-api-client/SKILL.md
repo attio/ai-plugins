@@ -11,7 +11,7 @@ The `build` skill covers the runtimes, environment variables and the error text 
 ## 1. Read first
 
 - **The vendor's API reference** for every endpoint you call: auth, shapes, error format, pagination and rate limits.
-- **The app's existing client and result type.** Extend them. If the app uses `@attio/fetchable`, load the `use-attio-fetchable` skill. If the app has neither, a plain `{ok: true; value} | {ok: false; error}` union is enough.
+- **The app's existing client and result type.** Extend them. If the app has neither, a plain `{ok: true; value} | {ok: false; error}` union is enough.
 - **Docs:** `/sdk/guides/making-http-requests`, `/sdk/guides/authenticating-to-external-services`, `/sdk/server/connections/connections`, `/sdk/server/server-functions`, `/sdk/server/available-globals`.
 
 ## 2. Where vendor calls live

@@ -71,7 +71,7 @@ export default defineConfig({
     },
     {
       name: "attio-dev",
-      version: "1.0.28",
+      version: "1.0.29",
       displayName: "Attio for developers",
       description: "Plan, build and review Attio apps with the App SDK.",
       keywords: [...keywords, "app-sdk", "rest-api", "developer-tools"],

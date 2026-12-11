@@ -23,7 +23,6 @@ Read [references/rules.md](references/rules.md), then load the skill for each ar
 | Files in `src/app/blocks/`                                                                 | `build-workflow-blocks`      |
 | `*.webhook.ts`, `*.event.ts`, `kv`, signature checks                                       | `handle-webhooks-and-events` |
 | `fetch`, a vendor SDK, `getUserConnection()` or `getWorkspaceConnection()`                 | `write-api-client`           |
-| Imports from `@attio/fetchable`                                                            | `use-attio-fetchable`        |
 | `console.*` or logger calls                                                                | `add-app-logging`            |
 
 Where the installed types (`node_modules/attio/dist/types/`) differ from the skills, the types win. Say so in the report.
