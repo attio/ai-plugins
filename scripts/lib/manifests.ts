@@ -172,9 +172,16 @@ function skillsTable(skills: readonly Skill[]): string {
   const rows = skills.map((skill) => {
     const description = skill.frontmatter?.["description"];
     const text = typeof description === "string" ? summary(description) : "";
-    return `| \`${skill.plugin}\` | [\`${skill.name}\`](plugins/${skill.plugin}/skills/${skill.name}/SKILL.md) | ${escapeCell(text)} |`;
+    return `| [\`${skill.name}\`](plugins/${skill.plugin}/skills/${skill.name}/SKILL.md) | ${escapeCell(text)} |`;
   });
-  return ["| Plugin | Skill | Description |", "| --- | --- | --- |", ...rows].join("\n");
+  return ["| Skill | Description |", "| --- | --- |", ...rows].join("\n");
+}
+
+/** One heading and table per plugin, in config order. */
+function skillsSections(config: Config, skills: readonly Skill[]): string {
+  return config.plugins
+    .map((p) => `### \`${p.name}\`\n\n${skillsTable(skills.filter((s) => s.plugin === p.name))}`)
+    .join("\n\n");
 }
 
 function pluginsTable(config: Config): string {
@@ -223,7 +230,11 @@ export function buildOutputs(config: Config, skills: readonly Skill[], readme: s
       outputs.set(`${dir}/.mcp.json`, json(claudeMcpConfig(plugin)));
     }
   }
-  const sections = { plugins: pluginsTable(config), skills: skillsTable(skills), install: installBlock(config) };
+  const sections = {
+    plugins: pluginsTable(config),
+    skills: skillsSections(config, skills),
+    install: installBlock(config),
+  };
   outputs.set(ROOT_README, renderSections(readme, sections, ROOT_README));
   outputs.set(".agents/plugins/marketplace.json", json(codexMarketplace(config)));
   outputs.set(".claude-plugin/marketplace.json", json(claudeMarketplace(config)));

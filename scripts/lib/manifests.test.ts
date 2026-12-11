@@ -80,7 +80,10 @@ describe("buildOutputs", () => {
 
   it("fills the README sections", () => {
     const readme = out.get("README.md") ?? "";
-    assert.match(readme, /\| `crm` \| \[`setup`\]\(plugins\/crm\/skills\/setup\/SKILL\.md\) \| Does the thing\. \|/);
+    assert.match(
+      readme,
+      /### `crm`\n\n\| Skill \| Description \|\n\| --- \| --- \|\n\| \[`setup`\]\(plugins\/crm\/skills\/setup\/SKILL\.md\) \| Does the thing\. \|\n\n### `crm-dev`\n/,
+    );
     assert.match(readme, /\/plugin install crm-dev --marketplace example\/plugins/);
     assert.match(readme, /codex plugin add crm@example/);
   });
