@@ -44,6 +44,6 @@ An app with `src/app.ts` or `src/app.settings.ts` uses the deprecated layout, th
 
 ## 6. Validate and report
 
-Run the app's checks as the `build-app` skill describes. Then ask the user to run the app's `dev` script in a development workspace and test each surface affected by the changelog.
+Run the app's checks as the `build` skill describes. Then ask the user to run the app's `dev` script in a development workspace and test each surface affected by the changelog.
 
 Report the versions and any change to the range in `package.json`, what you changed for each changelog entry, any deprecated API left in place and why, the experimental APIs the app still uses, and what's left: the layout migration, and shipping a new app version.
