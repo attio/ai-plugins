@@ -89,6 +89,7 @@ Each bullet lists a limit followed by its workaround.
 - **Widgets show text only:** A record tab
 - **GraphQL works on the client only:** The REST API on the server
 - **Client code has no HTML, CSS, DOM or `fetch`:** `attio/client` components, and a server function for every network call
+- **No clipboard access:** Show the text in a dialog
 - **Server code isn't Node.js: no `fs`, `http` or other built-ins:** Packages that use only web globals, or plain `fetch` when the vendor's SDK needs Node.js
 - **`kv` has no compare-and-swap and can't list keys:** Build keys from known ids, or store a list under one key (accepting that concurrent writes can race)
 - **No install or uninstall event:** `connection-added`, `connection-removed`, and trigger `activate` and `deactivate` (`/sdk/guides/cleaning-up-on-uninstall`)
