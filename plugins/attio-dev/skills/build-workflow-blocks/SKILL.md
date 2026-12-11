@@ -1,11 +1,12 @@
 ---
 name: build-workflow-blocks
 description: Builds Attio workflow trigger and step blocks with `block.ts`, `configurator.tsx`, `execute.ts`, `finish.ts`, `activate.ts`, `trigger.ts`, `deactivate.ts`, outcomes, `ErrorOutcome`, options providers, config schemas and deferred steps. Use when code touches `src/app/blocks/` or a user wants a workflow trigger or step.
+user-invocable: false
 ---
 
 # Build workflow blocks
 
-Other skills own their parts: `write-api-client` (vendor calls), `handle-webhooks-and-events` (verifying requests, `.webhook.ts`, `kv`), `add-app-logging`, and `build-app` (runtimes, user-facing error text, checks).
+Other skills own their parts: `write-api-client` (vendor calls), `handle-webhooks-and-events` (verifying requests, `.webhook.ts`, `kv`), `add-app-logging`, and `build` (runtimes, user-facing error text, checks).
 
 ## 1. Read first
 
@@ -55,7 +56,7 @@ Each path through `execute` or `finish` returns one of:
 - `{type: "error", errorMessage}`: any other failure. Add `retryable: true` only when a repeat is safe.
 - `{type: "exit"}`: stop the run without a failure.
 
-- **Return errors, don't throw.** Throwing an error fails the run with "The app encountered an unexpected error" and isn't retried. `errorMessage` is shown to the member (`build-app` covers the text).
+- **Return errors, don't throw.** Throwing an error fails the run with "The app encountered an unexpected error" and isn't retried. `errorMessage` is shown to the member (`build` covers the text).
 - **`data` must match the declared schema.** The types don't connect a handler's `data` to the configurator, so TypeScript won't catch a wrong key or type. Test each outcome's `data`.
 - **Outcome ids are snake_case** (the types ask for it), unique across `Outcome` and `ErrorOutcome`, and never `catchall_error`, which is reserved. The editor ignores a duplicate without an error.
 - **A retry runs `execute` again from the start.** Attio makes up to 3 attempts in total, so a retried step can repeat a vendor call.
@@ -80,4 +81,4 @@ Read [references/trigger-blocks.md](references/trigger-blocks.md) before you wri
 
 ## 7. Before you finish
 
-Check that every `id` a handler returns has a matching `Outcome` or `ErrorOutcome`, and that no published id, config key, enum value or outcome id was renamed or removed. Then run the checks in the `build-app` skill.
+Check that every `id` a handler returns has a matching `Outcome` or `ErrorOutcome`, and that no published id, config key, enum value or outcome id was renamed or removed. Then run the checks in the `build` skill.
