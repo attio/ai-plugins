@@ -6,7 +6,7 @@ user-invocable: false
 
 # Write a third-party API client
 
-The `build-app` skill covers the runtimes, environment variables and the error text users see.
+The `build` skill covers the runtimes, environment variables and the error text users see.
 
 ## 1. Read first
 
