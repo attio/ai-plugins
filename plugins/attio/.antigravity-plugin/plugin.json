@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "attio",
+  "displayName": "Attio",
+  "version": "1.0.28",
+  "description": "Build pipeline, advance deals, and grow accounts.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Prep me for my next call",
+    "What needs attention in my pipeline?",
+    "Update my deals from today's calls"
+  ],
+  "author": {
+    "name": "Attio",
+    "url": "https://attio.com"
+  },
+  "homepage": "https://attio.com",
+  "repository": "https://github.com/attio/ai-plugins",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "attio",
+    "crm",
+    "sales",
+    "pipeline",
+    "deals",
+    "accounts",
+    "meetings",
+    "email",
+    "revops",
+    "customer-success"
+  ]
+}

@@ -1,13 +1,13 @@
 import { Ajv2020, type AnySchema } from "ajv/dist/2020.js";
-import { AGENT_PLUGIN_MCP_SCHEMA, AGENT_PLUGIN_SCHEMA } from "./manifests.ts";
+import { AGENT_PLUGIN_MCP_SCHEMA, AGENT_PLUGIN_SCHEMA, ANTIGRAVITY_PLUGIN_SCHEMA } from "./manifests.ts";
 
-type SchemaErrors = (kind: "plugin" | "mcp", value: unknown) => string[];
+type SchemaErrors = (kind: "plugin" | "mcp" | "antigravity", value: unknown) => string[];
 
 /**
- * Downloads the Agent Plugins 1.0.0 schemas, the format OpenAI reads, and returns a function that lists the
- * schema errors for a generated `plugin.json` or `mcp.json`.
+ * Downloads the Agent Plugins 1.0.0 schemas, the format OpenAI reads, and Antigravity's manifest schema. Returns
+ * a function that lists the schema errors for a generated `plugin.json`, `mcp.json` or Antigravity manifest.
  */
-export async function loadAgentPluginSchemas(): Promise<SchemaErrors> {
+export async function loadManifestSchemas(): Promise<SchemaErrors> {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   const load = async (url: string) => {
     try {
@@ -18,7 +18,11 @@ export async function loadAgentPluginSchemas(): Promise<SchemaErrors> {
       throw new Error(`Couldn't download ${url}: ${(e as Error).message}`);
     }
   };
-  const validators = { plugin: await load(AGENT_PLUGIN_SCHEMA), mcp: await load(AGENT_PLUGIN_MCP_SCHEMA) };
+  const validators = {
+    plugin: await load(AGENT_PLUGIN_SCHEMA),
+    mcp: await load(AGENT_PLUGIN_MCP_SCHEMA),
+    antigravity: await load(ANTIGRAVITY_PLUGIN_SCHEMA),
+  };
   return (kind, value) => {
     const validate = validators[kind];
     if (validate(value)) return [];

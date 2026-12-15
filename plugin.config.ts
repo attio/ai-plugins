@@ -44,7 +44,7 @@ export default defineConfig({
   plugins: [
     {
       name: "attio",
-      version: "1.0.27",
+      version: "1.0.28",
       displayName: "Attio",
       description: "Build pipeline, advance deals, and grow accounts.",
       keywords,
@@ -71,13 +71,14 @@ export default defineConfig({
     },
     {
       name: "attio-dev",
-      version: "1.0.29",
+      version: "1.0.30",
       displayName: "Attio for developers",
       description: "Plan, build and review Attio apps with the App SDK.",
       keywords: [...keywords, "app-sdk", "rest-api", "developer-tools"],
       category: "Developer Tools",
       listed: false,
       termsOfService: "https://attio.com/legal/attio-developer-terms",
+      icon: "./assets/icon.png",
       openai: {
         shortDescription: "Build Attio apps",
         longDescription: "Plan, build and review Attio apps built with the App SDK.",

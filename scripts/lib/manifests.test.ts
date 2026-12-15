@@ -51,8 +51,12 @@ describe("buildOutputs", () => {
       mcpServers: { crm: { type: "http", url: "https://mcp.example.com/mcp" } },
     });
     assert.equal(read("plugins/crm/mcp.json")["mcpServers"].crm.type, "streamable-http");
+    assert.deepEqual(read("plugins/crm/mcp_config.json"), {
+      mcpServers: { crm: { serverUrl: "https://mcp.example.com/mcp" } },
+    });
     assert.equal(out.has("plugins/crm-dev/mcp.json"), false);
     assert.equal(out.has("plugins/crm-dev/.mcp.json"), false);
+    assert.equal(out.has("plugins/crm-dev/mcp_config.json"), false);
   });
 
   it("points the OpenAI onboarding skill at its SKILL.md", () => {
@@ -78,6 +82,35 @@ describe("buildOutputs", () => {
     );
   });
 
+  it("lists each plugin's folder in the Cursor marketplace", () => {
+    assert.deepEqual(read(".cursor-plugin/marketplace.json"), {
+      name: "example",
+      owner: { name: "Example" },
+      plugins: [
+        { name: "crm", source: "plugins/crm", description: "Work with the CRM." },
+        { name: "crm-dev", source: "plugins/crm-dev", description: "Build CRM apps." },
+      ],
+    });
+  });
+
+  it("writes the Cursor manifest with a logo path inside the plugin", () => {
+    const manifest = read("plugins/crm/.cursor-plugin/plugin.json");
+    assert.equal(manifest["displayName"], "CRM");
+    assert.equal(manifest["version"], "1.2.3");
+    assert.deepEqual(manifest["author"], { name: "Example" });
+    assert.equal(manifest["logo"], "assets/icon.png");
+    assert.equal("logo" in read("plugins/crm-dev/.cursor-plugin/plugin.json"), false);
+  });
+
+  it("writes the Antigravity manifest with the starter prompts", () => {
+    const manifest = read("plugins/crm/.antigravity-plugin/plugin.json");
+    assert.equal(manifest["$schema"], "https://antigravity.google/schemas/v1/plugin.json");
+    assert.equal(manifest["displayName"], "CRM");
+    assert.equal(manifest["logo"], "assets/icon.png");
+    assert.deepEqual(manifest["suggestedPrompts"], ["Prep me for my next call"]);
+    assert.equal("suggestedPrompts" in read("plugins/crm-dev/.antigravity-plugin/plugin.json"), false);
+  });
+
   it("fills the README sections", () => {
     const readme = out.get("README.md") ?? "";
     assert.match(
@@ -86,6 +119,8 @@ describe("buildOutputs", () => {
     );
     assert.match(readme, /\/plugin install crm-dev --marketplace example\/plugins/);
     assert.match(readme, /codex plugin add crm@example/);
+    assert.match(readme, /cursor-agent plugin marketplace add https:\/\/github\.com\/example\/plugins\n/);
+    assert.match(readme, /agy plugin install https:\/\/github\.com\/example\/plugins\/plugins\/crm-dev/);
   });
 });
 

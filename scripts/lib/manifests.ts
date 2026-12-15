@@ -5,10 +5,11 @@ import { summary } from "./skills.ts";
 
 export const AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 export const AGENT_PLUGIN_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
+export const ANTIGRAVITY_PLUGIN_SCHEMA = "https://antigravity.google/schemas/v1/plugin.json";
 
 /** MCP config files the generator removes when a plugin has no MCP server. */
 export function mcpFiles(plugin: PluginConfig): string[] {
-  return [`plugins/${plugin.name}/mcp.json`, `plugins/${plugin.name}/.mcp.json`];
+  return ["mcp.json", ".mcp.json", "mcp_config.json"].map((file) => `plugins/${plugin.name}/${file}`);
 }
 
 export const ROOT_README = "README.md";
@@ -35,7 +36,7 @@ function gitSource(plugin: PluginConfig, url: string) {
   };
 }
 
-/** OpenAI and Codex manifest, in the portable Agent Plugins format. */
+/** OpenAI and Codex manifest, in the portable Agent Plugins format. Cursor and Antigravity can load it too. */
 function openaiManifest(config: Config, plugin: PluginConfig) {
   const { openai } = plugin;
   const interfaceFields = {
@@ -109,6 +110,51 @@ function claudeManifest(config: Config, plugin: PluginConfig) {
   };
 }
 
+/** Cursor and Antigravity take the logo as a path inside the plugin, without the leading `./`. */
+function logo(plugin: PluginConfig): string | undefined {
+  return plugin.icon?.replace(/^\.\//, "");
+}
+
+/** Cursor manifest. Cursor finds the skills and the portable `mcp.json` in the plugin folder by itself. */
+function cursorManifest(config: Config, plugin: PluginConfig) {
+  return {
+    name: plugin.name,
+    displayName: plugin.displayName,
+    version: plugin.version,
+    description: plugin.description,
+    author: { name: config.author.name },
+    homepage: config.links.website,
+    repository: repositoryUrl(config),
+    license: config.license,
+    keywords: plugin.keywords,
+    logo: logo(plugin),
+  };
+}
+
+/**
+ * Antigravity's own manifest, which it reads instead of the portable `plugin.json` so the listing gets a display
+ * name, logo and prompts.
+ * @see https://antigravity.google/docs/build-plugins
+ */
+function antigravityManifest(config: Config, plugin: PluginConfig) {
+  const prompts = plugin.openai.defaultPrompts;
+  return {
+    $schema: ANTIGRAVITY_PLUGIN_SCHEMA,
+    name: plugin.name,
+    displayName: plugin.displayName,
+    version: plugin.version,
+    description: plugin.description,
+    logo: logo(plugin),
+    // The starter prompts are the same on every host that shows them.
+    suggestedPrompts: prompts.length > 0 ? prompts : undefined,
+    author: config.author,
+    homepage: config.links.website,
+    repository: repositoryUrl(config),
+    license: config.license,
+    keywords: plugin.keywords,
+  };
+}
+
 function openaiMcpConfig(plugin: PluginConfig) {
   const servers = Object.fromEntries(
     Object.entries(plugin.mcpServers).map(([name, server]) => [name, { type: "streamable-http", url: server.url }]),
@@ -119,6 +165,14 @@ function openaiMcpConfig(plugin: PluginConfig) {
 function claudeMcpConfig(plugin: PluginConfig) {
   const servers = Object.fromEntries(
     Object.entries(plugin.mcpServers).map(([name, server]) => [name, { type: "http", url: server.url }]),
+  );
+  return { mcpServers: servers };
+}
+
+/** With its own manifest, Antigravity reads MCP servers from `mcp_config.json` and ignores `mcp.json`. */
+function antigravityMcpConfig(plugin: PluginConfig) {
+  const servers = Object.fromEntries(
+    Object.entries(plugin.mcpServers).map(([name, server]) => [name, { serverUrl: server.url }]),
   );
   return { mcpServers: servers };
 }
@@ -163,6 +217,19 @@ function claudeMarketplace(config: Config) {
   };
 }
 
+/** Cursor reads the rest of each listing from the plugin's own manifest. */
+function cursorMarketplace(config: Config) {
+  return {
+    name: config.marketplace.name,
+    owner: { name: config.author.name },
+    plugins: config.plugins.map((plugin) => ({
+      name: plugin.name,
+      source: `plugins/${plugin.name}`,
+      description: plugin.description,
+    })),
+  };
+}
+
 function escapeCell(text: string): string {
   return text.replace(/\|/g, "\\|");
 }
@@ -196,7 +263,34 @@ function installBlock(config: Config): string {
     `codex plugin marketplace add ${config.repository}`,
     ...config.plugins.map((p) => `codex plugin add ${p.name}@${marketplace}`),
   ];
-  return ["In Claude Code:", "", "```", ...claude, "```", "", "In Codex:", "", "```", ...codex, "```"].join("\n");
+  const url = repositoryUrl(config);
+  const cursor = [`cursor-agent plugin marketplace add ${url}`];
+  const antigravity = config.plugins.map((p) => `agy plugin install ${url}/plugins/${p.name}`);
+  return [
+    "In Claude Code:",
+    "",
+    "```",
+    ...claude,
+    "```",
+    "",
+    "In Codex:",
+    "",
+    "```",
+    ...codex,
+    "```",
+    "",
+    "In Cursor, add the marketplace, then install the plugins from **Customize**:",
+    "",
+    "```",
+    ...cursor,
+    "```",
+    "",
+    "In Antigravity:",
+    "",
+    "```",
+    ...antigravity,
+    "```",
+  ].join("\n");
 }
 
 /** Replaces each `<!-- BEGIN GENERATED: name -->` ... `<!-- END GENERATED: name -->` section. */
@@ -225,9 +319,12 @@ export function buildOutputs(config: Config, skills: readonly Skill[], readme: s
     const dir = `plugins/${plugin.name}`;
     outputs.set(`${dir}/plugin.json`, json(openaiManifest(config, plugin)));
     outputs.set(`${dir}/.claude-plugin/plugin.json`, json(claudeManifest(config, plugin)));
+    outputs.set(`${dir}/.cursor-plugin/plugin.json`, json(cursorManifest(config, plugin)));
+    outputs.set(`${dir}/.antigravity-plugin/plugin.json`, json(antigravityManifest(config, plugin)));
     if (hasMcp(plugin)) {
       outputs.set(`${dir}/mcp.json`, json(openaiMcpConfig(plugin)));
       outputs.set(`${dir}/.mcp.json`, json(claudeMcpConfig(plugin)));
+      outputs.set(`${dir}/mcp_config.json`, json(antigravityMcpConfig(plugin)));
     }
   }
   const sections = {
@@ -238,5 +335,6 @@ export function buildOutputs(config: Config, skills: readonly Skill[], readme: s
   outputs.set(ROOT_README, renderSections(readme, sections, ROOT_README));
   outputs.set(".agents/plugins/marketplace.json", json(codexMarketplace(config)));
   outputs.set(".claude-plugin/marketplace.json", json(claudeMarketplace(config)));
+  outputs.set(".cursor-plugin/marketplace.json", json(cursorMarketplace(config)));
   return outputs;
 }

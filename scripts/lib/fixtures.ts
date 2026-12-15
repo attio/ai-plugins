@@ -21,9 +21,11 @@ export function testConfig(): Config {
         claudeCategory: "sales",
         mcpServers: { crm: { url: "https://mcp.example.com/mcp" } },
         listed: true,
+        icon: "./assets/icon.png",
         openai: {
           shortDescription: "Work with the CRM",
           longDescription: "Work with the CRM.",
+          defaultPrompts: ["Prep me for my next call"],
           onboardingSkill: "setup",
         },
       },
