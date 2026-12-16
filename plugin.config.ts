@@ -39,7 +39,7 @@ export default defineConfig({
   marketplace: {
     name: "attio",
     displayName: "Attio",
-    description: "Attio plugins for Claude.",
+    description: "Plugins for Attio and its App SDK.",
   },
   plugins: [
     {
