@@ -36,7 +36,6 @@ function gitSource(plugin: PluginConfig, url: string) {
   };
 }
 
-/** OpenAI and Codex manifest, in the portable Agent Plugins format. Cursor and Antigravity can load it too. */
 function openaiManifest(config: Config, plugin: PluginConfig) {
   const { openai } = plugin;
   const interfaceFields = {
