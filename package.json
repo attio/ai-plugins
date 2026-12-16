@@ -1,7 +1,7 @@
 {
   "name": "attio-plugins",
   "private": true,
-  "description": "Attio plugins for Claude, Claude Code, ChatGPT and Codex",
+  "description": "Attio plugins for Claude, Claude Code, ChatGPT, Codex, Cursor and Antigravity",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "engines": {

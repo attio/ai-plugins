@@ -4,7 +4,7 @@
     "name": "Attio",
     "url": "https://attio.com"
   },
-  "description": "Attio plugins for Claude.",
+  "description": "Plugins for Attio and its App SDK.",
   "plugins": [
     {
       "name": "attio",

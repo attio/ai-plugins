@@ -1,7 +1,7 @@
 # Attio AI plugins
 
 Plugins that bring [Attio](https://attio.com) to AI assistants and coding agents, including Claude, Claude
-Code, ChatGPT and Codex. Each plugin bundles [Agent Skills](https://agentskills.io) and, where it needs
+Code, ChatGPT, Codex, Cursor and Antigravity. Each plugin bundles [Agent Skills](https://agentskills.io) and, where it needs
 workspace access, the [Attio MCP server](https://docs.attio.com/mcp/overview).
 
 <!-- BEGIN GENERATED: plugins -->
@@ -59,7 +59,8 @@ workspace access, the [Attio MCP server](https://docs.attio.com/mcp/overview).
 
 ## Install
 
-This repository is a plugin marketplace for Claude Code and Codex. Install the plugins you want from it:
+This repository is a plugin marketplace for Claude Code, Codex and Cursor. Antigravity installs each plugin
+from its folder. Install the plugins you want:
 
 <!-- BEGIN GENERATED: install -->
 
@@ -76,6 +77,21 @@ In Codex:
 codex plugin marketplace add attio/ai-plugins
 codex plugin add attio@attio
 codex plugin add attio-dev@attio
+```
+
+In the Cursor CLI:
+
+```
+/plugin marketplace add https://github.com/attio/ai-plugins
+```
+
+Then choose the plugins to install.
+
+In Antigravity:
+
+```
+agy plugin install https://github.com/attio/ai-plugins/plugins/attio
+agy plugin install https://github.com/attio/ai-plugins/plugins/attio-dev
 ```
 
 <!-- END GENERATED: install -->

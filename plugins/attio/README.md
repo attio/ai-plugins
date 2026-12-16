@@ -20,3 +20,17 @@ In Codex:
 codex plugin marketplace add attio/ai-plugins
 codex plugin add attio@attio
 ```
+
+In the Cursor CLI:
+
+```
+/plugin marketplace add https://github.com/attio/ai-plugins
+```
+
+Then choose the plugin to install.
+
+In Antigravity:
+
+```
+agy plugin install https://github.com/attio/ai-plugins/plugins/attio
+```

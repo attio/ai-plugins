@@ -39,12 +39,12 @@ export default defineConfig({
   marketplace: {
     name: "attio",
     displayName: "Attio",
-    description: "Attio plugins for Claude.",
+    description: "Plugins for Attio and its App SDK.",
   },
   plugins: [
     {
       name: "attio",
-      version: "1.0.27",
+      version: "1.0.28",
       displayName: "Attio",
       description: "Build pipeline, advance deals, and grow accounts.",
       keywords,
@@ -71,7 +71,7 @@ export default defineConfig({
     },
     {
       name: "attio-dev",
-      version: "1.0.29",
+      version: "1.0.30",
       displayName: "Attio for developers",
       description: "Plan, build and review Attio apps with the App SDK.",
       keywords: [...keywords, "app-sdk", "rest-api", "developer-tools"],

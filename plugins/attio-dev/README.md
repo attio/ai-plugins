@@ -19,4 +19,18 @@ codex plugin marketplace add attio/ai-plugins
 codex plugin add attio-dev@attio
 ```
 
+In the Cursor CLI:
+
+```
+/plugin marketplace add https://github.com/attio/ai-plugins
+```
+
+Then choose the plugin to install.
+
+In Antigravity:
+
+```
+agy plugin install https://github.com/attio/ai-plugins/plugins/attio-dev
+```
+
 The skills read the [Attio docs](https://docs.attio.com) as they work. They work best with the [Attio docs MCP server](https://docs.attio.com/sdk/guides/ai), which new apps already set up in `.mcp.json`.

@@ -196,7 +196,37 @@ function installBlock(config: Config): string {
     `codex plugin marketplace add ${config.repository}`,
     ...config.plugins.map((p) => `codex plugin add ${p.name}@${marketplace}`),
   ];
-  return ["In Claude Code:", "", "```", ...claude, "```", "", "In Codex:", "", "```", ...codex, "```"].join("\n");
+  const url = repositoryUrl(config);
+  // Cursor reads the Claude marketplace and lists its plugins to install.
+  const cursor = [`/plugin marketplace add ${url}`];
+  const antigravity = config.plugins.map((p) => `agy plugin install ${url}/plugins/${p.name}`);
+  return [
+    "In Claude Code:",
+    "",
+    "```",
+    ...claude,
+    "```",
+    "",
+    "In Codex:",
+    "",
+    "```",
+    ...codex,
+    "```",
+    "",
+    "In the Cursor CLI:",
+    "",
+    "```",
+    ...cursor,
+    "```",
+    "",
+    "Then choose the plugins to install.",
+    "",
+    "In Antigravity:",
+    "",
+    "```",
+    ...antigravity,
+    "```",
+  ].join("\n");
 }
 
 /** Replaces each `<!-- BEGIN GENERATED: name -->` ... `<!-- END GENERATED: name -->` section. */

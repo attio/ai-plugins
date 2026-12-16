@@ -86,6 +86,8 @@ describe("buildOutputs", () => {
     );
     assert.match(readme, /\/plugin install crm-dev --marketplace example\/plugins/);
     assert.match(readme, /codex plugin add crm@example/);
+    assert.match(readme, /\/plugin marketplace add https:\/\/github\.com\/example\/plugins\n/);
+    assert.match(readme, /agy plugin install https:\/\/github\.com\/example\/plugins\/plugins\/crm-dev/);
   });
 });
 
