@@ -109,27 +109,6 @@ function claudeManifest(config: Config, plugin: PluginConfig) {
   };
 }
 
-/** Cursor and Antigravity take the logo as a path inside the plugin, without the leading `./`. */
-function logo(plugin: PluginConfig): string | undefined {
-  return plugin.icon?.replace(/^\.\//, "");
-}
-
-/** Cursor manifest. Cursor finds the skills and the portable `mcp.json` in the plugin folder by itself. */
-function cursorManifest(config: Config, plugin: PluginConfig) {
-  return {
-    name: plugin.name,
-    displayName: plugin.displayName,
-    version: plugin.version,
-    description: plugin.description,
-    author: { name: config.author.name },
-    homepage: config.links.website,
-    repository: repositoryUrl(config),
-    license: config.license,
-    keywords: plugin.keywords,
-    logo: logo(plugin),
-  };
-}
-
 /**
  * Antigravity's own manifest, which it reads instead of the portable `plugin.json` so the listing gets a display
  * name, logo and prompts.
@@ -143,7 +122,8 @@ function antigravityManifest(config: Config, plugin: PluginConfig) {
     displayName: plugin.displayName,
     version: plugin.version,
     description: plugin.description,
-    logo: logo(plugin),
+    // Antigravity takes the logo as a path inside the plugin, without the leading `./`.
+    logo: plugin.icon?.replace(/^\.\//, ""),
     // The starter prompts are the same on every host that shows them.
     suggestedPrompts: prompts.length > 0 ? prompts : undefined,
     author: config.author,
@@ -216,19 +196,6 @@ function claudeMarketplace(config: Config) {
   };
 }
 
-/** Cursor reads the rest of each listing from the plugin's own manifest. */
-function cursorMarketplace(config: Config) {
-  return {
-    name: config.marketplace.name,
-    owner: { name: config.author.name },
-    plugins: config.plugins.map((plugin) => ({
-      name: plugin.name,
-      source: `plugins/${plugin.name}`,
-      description: plugin.description,
-    })),
-  };
-}
-
 function escapeCell(text: string): string {
   return text.replace(/\|/g, "\\|");
 }
@@ -263,7 +230,8 @@ function installBlock(config: Config): string {
     ...config.plugins.map((p) => `codex plugin add ${p.name}@${marketplace}`),
   ];
   const url = repositoryUrl(config);
-  const cursor = [`cursor-agent plugin marketplace add ${url}`];
+  // Cursor reads the Claude marketplace and lists its plugins to install.
+  const cursor = [`/plugin marketplace add ${url}`];
   const antigravity = config.plugins.map((p) => `agy plugin install ${url}/plugins/${p.name}`);
   return [
     "In Claude Code:",
@@ -278,13 +246,13 @@ function installBlock(config: Config): string {
     ...codex,
     "```",
     "",
-    "In Cursor:",
+    "In the Cursor CLI:",
     "",
     "```",
     ...cursor,
     "```",
     "",
-    "Then install the plugins from **Customize**.",
+    "Then choose the plugins to install.",
     "",
     "In Antigravity:",
     "",
@@ -320,7 +288,6 @@ export function buildOutputs(config: Config, skills: readonly Skill[], readme: s
     const dir = `plugins/${plugin.name}`;
     outputs.set(`${dir}/plugin.json`, json(openaiManifest(config, plugin)));
     outputs.set(`${dir}/.claude-plugin/plugin.json`, json(claudeManifest(config, plugin)));
-    outputs.set(`${dir}/.cursor-plugin/plugin.json`, json(cursorManifest(config, plugin)));
     outputs.set(`${dir}/.antigravity-plugin/plugin.json`, json(antigravityManifest(config, plugin)));
     if (hasMcp(plugin)) {
       outputs.set(`${dir}/mcp.json`, json(openaiMcpConfig(plugin)));
@@ -336,6 +303,5 @@ export function buildOutputs(config: Config, skills: readonly Skill[], readme: s
   outputs.set(ROOT_README, renderSections(readme, sections, ROOT_README));
   outputs.set(".agents/plugins/marketplace.json", json(codexMarketplace(config)));
   outputs.set(".claude-plugin/marketplace.json", json(claudeMarketplace(config)));
-  outputs.set(".cursor-plugin/marketplace.json", json(cursorMarketplace(config)));
   return outputs;
 }

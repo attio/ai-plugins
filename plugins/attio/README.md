@@ -21,13 +21,13 @@ codex plugin marketplace add attio/ai-plugins
 codex plugin add attio@attio
 ```
 
-In Cursor:
+In the Cursor CLI:
 
 ```
-cursor-agent plugin marketplace add https://github.com/attio/ai-plugins
+/plugin marketplace add https://github.com/attio/ai-plugins
 ```
 
-Then install the plugin from **Customize**.
+Then choose the plugin to install.
 
 In Antigravity:
 
