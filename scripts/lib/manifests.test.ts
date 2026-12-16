@@ -51,12 +51,8 @@ describe("buildOutputs", () => {
       mcpServers: { crm: { type: "http", url: "https://mcp.example.com/mcp" } },
     });
     assert.equal(read("plugins/crm/mcp.json")["mcpServers"].crm.type, "streamable-http");
-    assert.deepEqual(read("plugins/crm/mcp_config.json"), {
-      mcpServers: { crm: { serverUrl: "https://mcp.example.com/mcp" } },
-    });
     assert.equal(out.has("plugins/crm-dev/mcp.json"), false);
     assert.equal(out.has("plugins/crm-dev/.mcp.json"), false);
-    assert.equal(out.has("plugins/crm-dev/mcp_config.json"), false);
   });
 
   it("points the OpenAI onboarding skill at its SKILL.md", () => {
@@ -80,15 +76,6 @@ describe("buildOutputs", () => {
       entries.map((e: { category: string }) => e.category),
       ["sales", "development"],
     );
-  });
-
-  it("writes the Antigravity manifest with the starter prompts", () => {
-    const manifest = read("plugins/crm/.antigravity-plugin/plugin.json");
-    assert.equal(manifest["$schema"], "https://antigravity.google/schemas/v1/plugin.json");
-    assert.equal(manifest["displayName"], "CRM");
-    assert.equal(manifest["logo"], "assets/icon.png");
-    assert.deepEqual(manifest["suggestedPrompts"], ["Prep me for my next call"]);
-    assert.equal("suggestedPrompts" in read("plugins/crm-dev/.antigravity-plugin/plugin.json"), false);
   });
 
   it("fills the README sections", () => {

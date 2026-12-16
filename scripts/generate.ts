@@ -6,7 +6,7 @@ import { format, resolveConfig } from "prettier";
 import { loadConfig } from "./lib/config.ts";
 import { buildOutputs, mcpFiles, ROOT_README } from "./lib/manifests.ts";
 import { error, report, ROOT, type Diagnostic } from "./lib/report.ts";
-import { loadManifestSchemas } from "./lib/schemas.ts";
+import { loadAgentPluginSchemas } from "./lib/schemas.ts";
 import { loadSkills, openaiProblems, skillProblems } from "./lib/skills.ts";
 
 async function readOptional(path: string): Promise<string | undefined> {
@@ -48,23 +48,18 @@ for (const [path, content] of outputs) {
   outputs.set(path, await format(content, { ...(await resolveConfig(join(ROOT, path))), filepath: path }));
 }
 
-// Check the OpenAI and Antigravity manifests against their published schemas.
-const schemaErrors = await loadManifestSchemas().catch((e: Error) => {
+// Check the OpenAI manifests against the Agent Plugins schema.
+const agentPluginSchemaErrors = await loadAgentPluginSchemas().catch((e: Error) => {
   console.error(e.message);
   process.exit(1);
 });
-const checked = [
-  { kind: "plugin", file: "plugin.json", schema: "Agent Plugins 1.0.0" },
-  { kind: "mcp", file: "mcp.json", schema: "Agent Plugins 1.0.0" },
-  { kind: "antigravity", file: ".antigravity-plugin/plugin.json", schema: "Antigravity plugin" },
-] as const;
 for (const plugin of config.plugins) {
-  for (const { kind, file, schema } of checked) {
-    const path = `plugins/${plugin.name}/${file}`;
+  for (const kind of ["plugin", "mcp"] as const) {
+    const path = `plugins/${plugin.name}/${kind}.json`;
     const content = outputs.get(path);
     if (content === undefined) continue;
-    for (const message of schemaErrors(kind, JSON.parse(content))) {
-      diagnostics.push(error(path, `doesn't match the ${schema} schema: ${message}`));
+    for (const message of agentPluginSchemaErrors(kind, JSON.parse(content))) {
+      diagnostics.push(error(path, `doesn't match the Agent Plugins 1.0.0 schema: ${message}`));
     }
   }
 }

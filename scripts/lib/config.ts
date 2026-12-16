@@ -78,7 +78,7 @@ const plugin = z.strictObject({
   listed: z.boolean(),
   /** Overrides `links.termsOfService` for this plugin. */
   termsOfService: httpsUrl.optional(),
-  /** Listing icon for Claude and Antigravity: a square PNG or JPEG, 512 to 2048 px. */
+  /** Claude directory listing icon: a square PNG or JPEG, 512 to 2048 px. */
   icon: z
     .string()
     .regex(/^\.\/assets\/[^/]+\.(png|jpe?g)$/i, "must be a PNG or JPEG directly under ./assets/")

@@ -78,7 +78,6 @@ export default defineConfig({
       category: "Developer Tools",
       listed: false,
       termsOfService: "https://attio.com/legal/attio-developer-terms",
-      icon: "./assets/icon.png",
       openai: {
         shortDescription: "Build Attio apps",
         longDescription: "Plan, build and review Attio apps built with the App SDK.",

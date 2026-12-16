@@ -28,6 +28,5 @@
   "documentationUrl": "https://docs.attio.com",
   "supportUrl": "https://attio.com/help",
   "privacyPolicyUrl": "https://attio.com/legal/privacy",
-  "termsOfServiceUrl": "https://attio.com/legal/attio-developer-terms",
-  "icon": "./assets/icon.png"
+  "termsOfServiceUrl": "https://attio.com/legal/attio-developer-terms"
 }

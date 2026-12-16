@@ -5,11 +5,10 @@ import { summary } from "./skills.ts";
 
 export const AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 export const AGENT_PLUGIN_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
-export const ANTIGRAVITY_PLUGIN_SCHEMA = "https://antigravity.google/schemas/v1/plugin.json";
 
 /** MCP config files the generator removes when a plugin has no MCP server. */
 export function mcpFiles(plugin: PluginConfig): string[] {
-  return ["mcp.json", ".mcp.json", "mcp_config.json"].map((file) => `plugins/${plugin.name}/${file}`);
+  return [`plugins/${plugin.name}/mcp.json`, `plugins/${plugin.name}/.mcp.json`];
 }
 
 export const ROOT_README = "README.md";
@@ -36,6 +35,7 @@ function gitSource(plugin: PluginConfig, url: string) {
   };
 }
 
+/** OpenAI and Codex manifest, in the portable Agent Plugins format. */
 function openaiManifest(config: Config, plugin: PluginConfig) {
   const { openai } = plugin;
   const interfaceFields = {
@@ -109,31 +109,6 @@ function claudeManifest(config: Config, plugin: PluginConfig) {
   };
 }
 
-/**
- * Antigravity's own manifest, which it reads instead of the portable `plugin.json` so the listing gets a display
- * name, logo and prompts.
- * @see https://antigravity.google/docs/build-plugins
- */
-function antigravityManifest(config: Config, plugin: PluginConfig) {
-  const prompts = plugin.openai.defaultPrompts;
-  return {
-    $schema: ANTIGRAVITY_PLUGIN_SCHEMA,
-    name: plugin.name,
-    displayName: plugin.displayName,
-    version: plugin.version,
-    description: plugin.description,
-    // Antigravity takes the logo as a path inside the plugin, without the leading `./`.
-    logo: plugin.icon?.replace(/^\.\//, ""),
-    // The starter prompts are the same on every host that shows them.
-    suggestedPrompts: prompts.length > 0 ? prompts : undefined,
-    author: config.author,
-    homepage: config.links.website,
-    repository: repositoryUrl(config),
-    license: config.license,
-    keywords: plugin.keywords,
-  };
-}
-
 function openaiMcpConfig(plugin: PluginConfig) {
   const servers = Object.fromEntries(
     Object.entries(plugin.mcpServers).map(([name, server]) => [name, { type: "streamable-http", url: server.url }]),
@@ -144,14 +119,6 @@ function openaiMcpConfig(plugin: PluginConfig) {
 function claudeMcpConfig(plugin: PluginConfig) {
   const servers = Object.fromEntries(
     Object.entries(plugin.mcpServers).map(([name, server]) => [name, { type: "http", url: server.url }]),
-  );
-  return { mcpServers: servers };
-}
-
-/** With its own manifest, Antigravity reads MCP servers from `mcp_config.json` and ignores `mcp.json`. */
-function antigravityMcpConfig(plugin: PluginConfig) {
-  const servers = Object.fromEntries(
-    Object.entries(plugin.mcpServers).map(([name, server]) => [name, { serverUrl: server.url }]),
   );
   return { mcpServers: servers };
 }
@@ -288,11 +255,9 @@ export function buildOutputs(config: Config, skills: readonly Skill[], readme: s
     const dir = `plugins/${plugin.name}`;
     outputs.set(`${dir}/plugin.json`, json(openaiManifest(config, plugin)));
     outputs.set(`${dir}/.claude-plugin/plugin.json`, json(claudeManifest(config, plugin)));
-    outputs.set(`${dir}/.antigravity-plugin/plugin.json`, json(antigravityManifest(config, plugin)));
     if (hasMcp(plugin)) {
       outputs.set(`${dir}/mcp.json`, json(openaiMcpConfig(plugin)));
       outputs.set(`${dir}/.mcp.json`, json(claudeMcpConfig(plugin)));
-      outputs.set(`${dir}/mcp_config.json`, json(antigravityMcpConfig(plugin)));
     }
   }
   const sections = {
