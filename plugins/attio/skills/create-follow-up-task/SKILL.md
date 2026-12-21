@@ -39,4 +39,6 @@ Create it?
 
 If this task is part of a bigger preview, such as an end-of-day update, add it there in this form and ask once for the whole preview.
 
-7. After the user says yes, make only the change you showed. Use `update-task` to change an open task's date or assignee, or to mark it done. For a new task, call `create-task` with `content`, `deadline_at`, `assignee_workspace_member_id` and the linked record. Set `deadline_at` to midday on the due date in the user's time zone, converted to UTC, so it shows on the right day. Never call `delete-task`. Confirm in one line.
+7. After the user says yes, make only the change you showed. Set `deadline_at` to midday on the due date in the user's time zone, converted to UTC, so it shows on the right day. Never call `delete-task`. Confirm in one line.
+   - **A new task:** call `create-task` with `content`, `deadline_at`, `assignee_workspace_member_ids` (a list with the assignee's ID) and `linked_records` (a list with the record's `object` and `record_id`).
+   - **An open task:** call `update-task` with only what changes: `deadline_at` to change its date, or `is_completed: true` to mark it done. Leave out `linked_records`, and leave out `assignee_workspace_member_ids` unless the assignee changes, because sending either one replaces the task's whole list. To change the assignee, send everyone the task should be assigned to afterwards.
