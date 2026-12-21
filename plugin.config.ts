@@ -44,7 +44,7 @@ export default defineConfig({
   plugins: [
     {
       name: "attio",
-      version: "1.0.27",
+      version: "1.0.28",
       displayName: "Attio",
       description: "Build pipeline, advance deals, and grow accounts.",
       keywords,
